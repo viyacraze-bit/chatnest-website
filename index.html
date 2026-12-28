@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatNest WhatsApp CRM</title>
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Soft pastel lavender, mint, peach and pink ground with periwinkle accents, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<link rel="icon" href="logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#ece6ff,#241e3d);--bink:light-dark(#2a2342,#f3efff);--bmute:light-dark(#5d5578,#c4bce0);--bline:light-dark(#d4c9ff,#3d3566);--on:light-dark(#d9cfff,#352d5c);--sky:light-dark(#6c5ce7,#b4a9ff);--pink:#ffb3c7;--pinkInk:#2a2342;
+--bg:light-dark(#fffdfb,#17132a);--ink:light-dark(#2a2342,#f3efff);--soft:light-dark(#f6f2ff,#201b36);--line:light-dark(#e8e1f8,#332c52);--mute:light-dark(#5d5578,#b9b1d6);--card:light-dark(#fff,#1d1833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button.pri{background:var(--pink);border-color:var(--pink);color:var(--pinkInk);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;width:100%}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:300}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:300}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--sea);color:var(--bink)}
+.dark .mute{color:var(--bmute)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.scroll{overflow-x:auto}
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:var(--sea);color:var(--bink);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+.logo .mk{width:36px;height:36px;transition:transform .3s}.logo:hover .mk{transform:rotate(-8deg) scale(1.12)}.logo:hover .mk ellipse{animation:hop .5s ease-in-out}.logo:hover .mk ellipse:nth-of-type(2){animation-delay:.08s}.logo:hover .mk ellipse:nth-of-type(3){animation-delay:.16s}
+nav.links{display:flex;gap:18px;flex:1;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--bmute)}
+nav.links a:hover{color:var(--bink)}
+header.nav button{background:transparent;color:var(--bink);border-color:var(--bline)}
+header.nav button.pri{background:var(--pink);border-color:var(--pink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{color:var(--bink)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.facts b{display:block;font-size:30px;font-weight:300;color:var(--sky)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* device mock */
+.mock{background:var(--card);border:1px solid var(--bline);border-radius:18px;padding:12px;box-shadow:0 30px 60px -24px #6c5ce755}
+.mock .bar{display:flex;gap:6px;margin-bottom:10px}.mock .bar span{width:10px;height:10px;border-radius:50%;background:var(--bline)}
+.mgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2fr);gap:10px;min-height:330px}
+.mcol{background:light-dark(#faf8ff,#241e3d);color:var(--ink);border-radius:12px;padding:10px;font-size:13px;overflow:hidden}
+.mrow{display:flex;gap:8px;align-items:center;padding:7px;border-radius:8px}
+.mrow.on{background:light-dark(#ece6ff,#352d5c)}
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#2a2342}
+.bub{max-width:85%;padding:6px 10px;border-radius:12px;margin:6px 0;background:light-dark(#f2eff9,#2c2547)}
+.bub.me{margin-left:auto;background:light-dark(#dff6ea,#264a3e)}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:99px;background:light-dark(#ece6ff,#352d5c);color:var(--ink);margin:2px 4px 2px 0;font-weight:600}
+.tag.hot{background:light-dark(#ffe0e9,#5a2a3d);color:light-dark(#b0305a,#ffc2d3)}
+@media(max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.mgrid .mcol:last-child{display:none}}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 36px;margin-top:28px}
+.feat svg{width:40px;height:40px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:28px;counter-reset:s}
+.steps div{padding:18px 20px 18px 0;border-top:4px solid var(--sky);margin-right:12px}
+.steps div:last-child{border-color:var(--pink)}
+.steps b{display:block;font-size:20px;margin-bottom:6px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.plan.best{background:var(--sea);color:var(--bink);border-color:var(--sea)}
+.plan.best .mute{color:var(--bmute)}
+.price{font-size:44px;font-weight:300;line-height:1}
+.plan ul{padding-left:18px;margin:16px 0 20px;flex:1}
+.plan button{width:100%}
+
+.allf{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 36px;margin-top:24px}
+.allf ul{list-style:none;padding:0;margin:0 0 20px}
+.allf li{padding:7px 0 7px 28px;border-bottom:1px solid var(--line);position:relative}
+.allf li::before{content:"✓";position:absolute;left:4px;color:#3fae7e;font-weight:700}
+.bill{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;flex-wrap:wrap}
+.bill button{border:0;border-radius:99px;background:transparent;min-height:40px}
+.bill button.on{background:var(--sea);color:var(--bink)}
+.pop{position:absolute;top:-12px;left:22px;background:var(--pink);color:var(--pinkInk);font-size:13px;font-weight:700;padding:2px 12px;border-radius:99px}
+.cmp td,.cmp th{text-align:center;white-space:nowrap}.cmp .name{text-align:left;white-space:normal;min-width:180px}
+.cmp .yes{color:#3fae7e;font-weight:800;font-size:18px}
+.wa{color:#3fae7e;font-weight:700}.wa.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25c76a;color:#fff;text-decoration:none}
+.ctile{display:flex;flex-direction:column;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.scroll .name{position:sticky;left:0;background:var(--card);z-index:1}}
+
+.meta-b{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;padding:6px 14px;border:1px solid var(--bline);border-radius:99px;font-size:14px;color:var(--bmute)}
+.meta-b .dot{width:8px;height:8px;border-radius:50%;background:#3fae7e;box-shadow:0 0 0 4px #7fd9b055}
+.cost{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:44px;align-items:start}
+@media(max-width:860px){.cost{grid-template-columns:minmax(0,1fr)}}
+.paysteps{list-style:none;padding:0;margin:0 0 16px;counter-reset:p}
+.paysteps li{display:flex;flex-direction:column;padding:12px 0 12px 44px;border-bottom:1px solid var(--line);position:relative;counter-increment:p}
+.paysteps li::before{content:counter(p);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--sea);color:var(--bink);display:grid;place-items:center;font-weight:700;font-size:14px}
+.paysteps li:nth-child(n+3)::before{background:var(--pink)}
+.paysteps span{color:var(--mute)}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:10px;font-size:15px}
+.kr i{grid-column:1/-1;height:8px;border-radius:99px;display:block;min-width:2px;transition:width .3s}
+.kt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:10px;font-size:18px}
+.kt b{font-size:24px;font-weight:700;color:var(--sky)}
+#privacy{display:none}
+body.inpriv #site>section{display:none}body.inpriv #site>#privacy{display:block}
+.legal{max-width:760px}
+.legal h2{font-size:24px;font-weight:700;margin-top:32px}
+.legal li{margin-bottom:6px}
+.blank{border-bottom:1px dashed var(--mute);color:var(--mute);padding:0 4px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+footer{background:var(--sea);color:var(--bmute)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.foot a{display:block;text-decoration:none;padding:3px 0}
+/* app */
+#app{display:none;height:100%;flex-direction:column}
+body.inapp #site{display:none}body.inapp #app{display:flex}
+.shell{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:0}
+aside.side{background:var(--sea);color:var(--bink);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+aside.side button{background:transparent;border:0;color:var(--bmute);text-align:left;display:flex;justify-content:space-between;align-items:center;width:100%}
+aside.side button.on{background:var(--on);color:var(--bink);font-weight:600}
+.cnt{background:var(--pink);color:var(--pinkInk);border-radius:99px;font-size:13px;padding:0 8px;font-weight:700}
+main.view{overflow:auto;min-height:0;padding:20px max(2vw,16px)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h2{margin:0;flex:1;font-size:30px}
+@media(max-width:760px){.shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}aside.side{flex-direction:row;overflow-x:auto;padding:8px}aside.side button{width:auto;flex:none;gap:8px}aside.side .sp{display:none}}
+/* inbox */
+.inbox{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,240px);border:1px solid var(--line);border-radius:14px;height:calc(100% - 64px);min-height:460px;overflow:hidden;background:var(--card)}
+.clist{border-right:1px solid var(--line);overflow:auto}
+.clist .s{padding:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.ci{display:flex;gap:10px;padding:12px;border:0;border-bottom:1px solid var(--line);border-radius:0;width:100%;text-align:left;background:transparent;min-height:64px}
+.ci.on{background:var(--soft)}
+.ci .t{flex:1;overflow:hidden}
+.ci .t b{display:flex;justify-content:space-between;gap:6px}
+.ci .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:14px}
+.ci .u{background:var(--pink);color:var(--pinkInk);border-radius:99px;font-size:13px;padding:0 7px;align-self:center}
+.conv{display:flex;flex-direction:column;min-height:0}
+.ch{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.msgs{flex:1;overflow:auto;padding:16px;background:var(--soft)}
+.m{max-width:75%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--card);margin:6px 0;border:1px solid var(--line);overflow-wrap:anywhere}
+.m.me{margin-left:auto;border-radius:14px 14px 4px 14px;background:light-dark(#dff6ea,#264a3e);border-color:transparent}
+.m small{display:block;text-align:right;color:var(--mute);font-size:13px}
+.m.note{background:light-dark(#fff4d6,#4a3b12);border-style:dashed;max-width:100%}
+.comp{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.comp input{flex:1 1 200px}
+.qr{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 0}
+.qr button{min-height:36px;font-size:14px;border-radius:99px;padding:0 12px}
+
+.modes{display:flex;gap:6px;padding:10px 10px 0}
+.modes button{min-height:36px;font-size:14px;border-radius:99px;padding:0 14px;background:transparent}
+.modes button.on{background:var(--sea);color:var(--bink);border-color:var(--sea)}
+.modes button[data-mode=note].on{background:#ffcf5c;color:#3a2a00;border-color:#ffcf5c}
+.mwrap{position:relative;flex:1 1 200px}
+.comp.notemode input{background:light-dark(#fff8e1,#3a3010);border-color:#ffcf5c}
+.mpop{position:absolute;bottom:calc(100% + 6px);left:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px -10px #0006;z-index:5;min-width:180px}
+.mpop button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;text-align:left}
+.mpop button:first-child{background:var(--soft)}
+.mention{background:light-dark(#ece6ff,#3d3566);color:light-dark(#5a4ad1,#d2caff);border-radius:6px;padding:0 4px;font-weight:700}
+.mrow2{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap}
+.mrow2.unread{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink)}
+.pane{border-left:1px solid var(--line);padding:16px;overflow:auto}
+.pane label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:1080px){.inbox{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pane{display:none}}
+@media(max-width:640px){.inbox{grid-template-columns:minmax(0,1fr);height:auto}.clist{max-height:220px;border-right:0;border-bottom:1px solid var(--line)}.msgs{min-height:300px}}
+/* pipeline */
+.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.colm{background:var(--soft);border-radius:14px;padding:10px;min-height:300px}
+.colm h3{display:flex;justify-content:space-between;font-size:16px;margin:4px 4px 10px}
+.colm.over{outline:2px dashed var(--sky)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.card .v{font-size:20px;font-weight:300}
+.card select{min-height:36px;font-size:14px;padding:4px 8px;margin-top:6px}
+.sum{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px}
+.sum b{display:block;font-size:30px;font-weight:300}
+/* table */
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td button{min-height:36px;font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+.prev{background:var(--soft);border-radius:12px;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;margin:0;color:var(--ink);min-height:40px}
+.chips input{width:auto;min-height:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--sea);color:var(--bink);padding:12px 20px;border-radius:12px;z-index:50;display:none}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(440px,92vw)}
+dialog::backdrop{background:#2a234266}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+/* motion and interaction */
+.herob{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 90% 0%,light-dark(#ffdbe7,#3a2446),transparent 60%),radial-gradient(800px 520px at 0% 100%,light-dark(#d2f3e3,#1f3a3a),transparent 60%),var(--sea)}
+.herob .wrap{position:relative;z-index:1}
+.floaters{position:absolute;inset:0;pointer-events:none;transition:transform .4s ease-out}
+.fl{position:absolute;border-radius:16px 16px 16px 4px;background:#c6b8ff;opacity:.5;animation:drift 14s ease-in-out infinite alternate}
+.fl:nth-child(3n){background:#ffc2d3;border-radius:16px 16px 4px 16px}.fl:nth-child(3n+1){background:#bff0da}.fl:nth-child(5n){background:#ffe0c7}
+@keyframes drift{to{transform:translate(30px,-50px) rotate(8deg)}}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.typing{display:inline-flex;gap:4px;padding:10px 12px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8f86ad;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.mock{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.mock .bub{animation:pop .5s both}
+.mock .bub:nth-child(2){animation-delay:.3s}.mock .bub:nth-child(3){animation-delay:.6s}.mock .bub:nth-child(4){animation-delay:.9s}.mock .bub:nth-child(5){animation-delay:1.2s}
+.mrow{transition:background .2s,transform .2s}.mrow:hover{background:light-dark(#ece6ff,#352d5c);transform:translateX(4px)}
+.fc,.plan{position:relative;border-radius:18px;padding:22px;border:1px solid var(--line);background:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),light-dark(#ffffffcc,#b4a9ff22),transparent 70%),var(--t,var(--card));transition:transform .25s,box-shadow .25s}
+.fc:hover,.plan:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px #6c5ce766}
+.plan.best{background:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),#ffffffaa,transparent 70%),linear-gradient(160deg,light-dark(#e4dcff,#2c2450),light-dark(#ffe3ee,#3a2446))}
+.fc svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.fc:hover svg{transform:rotate(-10deg) scale(1.15)}
+.steps div{transition:transform .25s}.steps div:hover{transform:translateY(-4px)}
+button{transition:transform .2s ease-out,box-shadow .2s,background .2s;position:relative;overflow:hidden}
+button.pri:hover{box-shadow:0 10px 24px -8px #ff8fb0cc}
+button:active{transform:scale(.96)}
+.rip{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+#cur{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,#c3b6ff55,transparent 65%);pointer-events:none;z-index:0;will-change:transform}
+#ring{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #8b7cf0;border-radius:50%;pointer-events:none;z-index:60;transition:width .2s,height .2s,margin .2s,background .2s;will-change:transform}
+#ring.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:#ffb3c733}
+.m:last-child,.card,.ci{animation:pop .35s both}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 14px 24px -16px #6c5ce777}
+.ci{transition:background .2s}.ci:hover{background:var(--soft)}
+aside.side button{transition:background .2s,padding .2s}aside.side button:hover{padding-left:22px}
+@media(pointer:coarse){#cur,#ring{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#cur,#ring,.floaters{display:none}}
+
+
+.fc:nth-child(6n+1){--t:light-dark(#f3efff,#1d1833)}.fc:nth-child(6n+2){--t:light-dark(#eafaf2,#1d1833)}.fc:nth-child(6n+3){--t:light-dark(#fff1e8,#1d1833)}
+.fc:nth-child(6n+4){--t:light-dark(#fff0f5,#1d1833)}.fc:nth-child(6n+5){--t:light-dark(#edf6ff,#1d1833)}.fc:nth-child(6n){--t:light-dark(#fffae3,#1d1833)}
+.fc{border-color:transparent}
+header.nav{box-shadow:0 1px 0 var(--bline)}
+
+/* glass */
+header.nav{background:light-dark(#efe9ffb8,#241e3db8);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.mock{position:relative;background:linear-gradient(140deg,light-dark(#ffffffa6,#ffffff1f),light-dark(#ffffff47,#ffffff0a));border:1px solid light-dark(#ffffffd9,#ffffff33);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 30px 60px -24px #6c5ce766,inset 0 1px 0 #ffffffcc}
+.mock::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,#ffffff80 0%,#ffffff00 32%,#ffffff00 70%,#ffffff33 100%);pointer-events:none}
+.mcol{background:light-dark(#ffffffcc,#241e3dcc)}
+.fl{opacity:1!important;background:linear-gradient(140deg,#ffffffb3,#ffffff26)!important;border:1px solid #ffffffcc;box-shadow:inset 0 1px 0 #fff,0 10px 24px -12px #6c5ce766}
+.fl:nth-child(3n){background:linear-gradient(140deg,#ffd6e3cc,#ffffff33)!important}
+.fl:nth-child(3n+1){background:linear-gradient(140deg,#d2f3e3cc,#ffffff33)!important}
+:root[data-theme=dark] .fl,.dk .fl{opacity:.35!important}
+.meta-b{background:light-dark(#ffffff73,#ffffff14);border-color:light-dark(#ffffffd9,#ffffff33);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#pricing{background:radial-gradient(600px 400px at 45% 30%,light-dark(#ffd3e2,#3a2446),transparent 70%),radial-gradient(520px 380px at 85% 75%,light-dark(#d2f3e3,#1f3a3a),transparent 70%),radial-gradient(520px 380px at 10% 85%,light-dark(#e2dbff,#2c2450),transparent 70%),var(--soft)!important}
+.plan.best{background:linear-gradient(150deg,light-dark(#ffffffb8,#ffffff24),light-dark(#ffffff4d,#ffffff0a));border:1px solid light-dark(#ffffffe6,#ffffff40);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 24px 50px -20px #6c5ce780,inset 0 1px 0 #ffffffe6;overflow:hidden}
+.plan.best::after{content:"";position:absolute;top:0;bottom:0;left:-120%;width:40%;background:linear-gradient(100deg,#ffffff00,#ffffffb3,#ffffff00);transform:skewX(-18deg);pointer-events:none;transition:left .8s ease}
+.plan.best:hover::after{left:130%}
+.plan.best .pop{z-index:1;top:16px;left:auto;right:16px}
+.plan{overflow:visible}
+#calc{background:linear-gradient(150deg,light-dark(#ffffffc7,#ffffff1c),light-dark(#ffffff66,#ffffff0a));border:1px solid light-dark(#ffffffe6,#ffffff33);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 44px -22px #6c5ce766,inset 0 1px 0 #ffffffe6}
+@media(prefers-reduced-motion:reduce){.plan.best::after{display:none}}
+
+/* nav alignment */
+#site header.nav{padding:12px max(5vw,16px,calc((100% - 1240px)/2));min-height:68px;gap:12px 28px;flex-wrap:wrap}
+header.nav .logo{flex:none;margin-right:auto}
+#site nav.links{flex:none;gap:26px;align-items:center;white-space:nowrap;margin-right:8px}
+nav.links a{padding:6px 0;position:relative;flex:none}
+nav.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--sky);transform:scaleX(0);transition:transform .25s}
+nav.links a:hover::after{transform:scaleX(1)}
+header.nav button{flex:none}
+@media(max-width:1060px){#site nav.links{order:3;flex:0 0 100%;overflow-x:auto;flex-wrap:nowrap;gap:24px;margin:0;scrollbar-width:none}#site nav.links::-webkit-scrollbar{display:none}}
+@media(max-width:520px){#site header.nav button:not(.pri){display:none}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
+
+/* breathing room */
+.band{padding-block:clamp(56px,7vw,112px)}
+h2{margin-bottom:.55em}
+#site header.nav{gap:14px 40px}
+#site nav.links{gap:34px}
+.hero{gap:clamp(40px,6vw,96px)}
+.hero p{margin-bottom:0}
+.hero .cta{margin-top:30px;gap:16px}
+.meta-b{margin-top:28px}
+.facts{margin-top:40px;gap:20px 32px}
+.facts b{margin-bottom:4px}
+.mgrid{gap:14px}.mcol{padding:14px}.mock{padding:16px}.mrow{padding:9px;margin-bottom:4px}.bub{margin:9px 0;padding:8px 12px}
+.feat{gap:32px;margin-top:40px}
+.fc{padding:30px 28px}.fc h3{margin-top:6px}
+.steps{margin-top:40px;gap:24px 0}.steps div{padding:22px 28px 22px 0}
+.allf{gap:16px 48px;margin-top:36px}.allf li{padding:11px 0 11px 30px}.allf h3{margin-bottom:10px}
+.plans{gap:28px;margin-top:40px}
+.plan{padding:32px 28px}
+.plan ul{margin:22px 0 30px}.plan li{margin-bottom:9px}
+.cmp td,.cmp th{padding:14px 12px}
+.cost{gap:48px;margin-top:64px}
+.paysteps li{padding:16px 0 16px 48px}
+#calc label,.box label{margin-top:16px}
+details{padding:20px 0}
+.ctile{padding:18px 0}
+.foot{gap:36px}.foot a{padding:5px 0}
+
+/* floating animations */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes floaty2{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-10px) rotate(2deg)}}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+.mwrapo{position:relative}
+.stk{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;background:light-dark(#fff,#2a2347);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.35;box-shadow:0 16px 30px -14px #6c5ce766;white-space:nowrap;animation:floaty 5s ease-in-out infinite}
+.stk b{font-size:14px}
+.sd{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#2a2342}
+.s1{top:-26px;left:-24px;animation-delay:-1s}
+.s2{bottom:56px;right:-22px;animation:floaty2 6s ease-in-out infinite;animation-delay:-2s}
+.s3{bottom:-24px;left:18%;animation-duration:5.6s;animation-delay:-3s}
+.deco{position:relative;overflow:hidden}.deco .wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;pointer-events:none;animation:orb 16s ease-in-out infinite}
+.o1{width:320px;height:320px;right:-80px;top:40px;background:radial-gradient(circle,light-dark(#e6dfff,#2c2450),transparent 70%)}
+.o2{width:260px;height:260px;left:-60px;bottom:40px;background:radial-gradient(circle,light-dark(#d9f5e8,#1f3a3a),transparent 70%);animation-delay:-8s}
+.fc svg{animation:floaty 4s ease-in-out infinite}
+.fc:nth-child(2n) svg{animation-delay:-1.2s}.fc:nth-child(3n) svg{animation-delay:-2.4s}
+.pop{animation:floaty 3.2s ease-in-out infinite}
+.plan.best .pop{animation-name:floaty}
+.paysteps li::before{animation:floaty 4s ease-in-out infinite}.paysteps li:nth-child(2n)::before{animation-delay:-2s}
+@media(max-width:600px){.s1{left:-6px;top:-30px}.s2{right:-6px}.s3{display:none}}
+@media(prefers-reduced-motion:reduce){.stk,.orb,.fc svg,.pop,.paysteps li::before{animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div id="site">
+<header class="nav">
+  <a class="logo" href="#home"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6a52 52 0 1 1-26 97L10 112l8-22A52 52 0 0 1 60 6z" fill="#25c76a"/><path d="M60 6a52 52 0 0 1 46 28A52 52 0 0 0 14 50 52 52 0 0 1 60 6z" fill="#3ee07f" opacity=".6"/><ellipse cx="41" cy="52" rx="8" ry="10" fill="#fff"/><ellipse cx="60" cy="48" rx="8" ry="10" fill="#fff"/><ellipse cx="79" cy="52" rx="8" ry="10" fill="#ff7a59"/><path d="M28 64c6 18 18 26 32 26s26-8 32-26" fill="none" stroke="#063b30" stroke-width="7" stroke-linecap="round"/><path d="M32 74l10 6M44 80l10 3M66 83l10-3M78 80l10-6" stroke="#063b30" stroke-width="4" stroke-linecap="round"/></svg><span>Chat<span style="color:#1fa463">Nest</span></span></a>
+  <nav class="links"><a href="#home" data-go="home">Home</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#all">All features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <button data-go="app">Live demo</button><button class="pri" data-go="contact">Get started</button>
+</header>
+
+<section class="band dark herob">
+ <div class="floaters" id="floaters" aria-hidden="true"></div>
+ <div class="wrap hero">
+  <div>
+   <h1>Every WhatsApp customer chat, lead and follow-up in one shared inbox</h1>
+   <p class="mute" style="font-size:18px">ChatNest gives your sales and support team one place to answer WhatsApp messages together, track each lead from first “hi” to paid order, and send broadcasts to the right customers.</p>
+   <div class="cta"><button class="pri" data-go="app">Try the demo</button><button onclick="location.hash='pricing'" style="background:transparent;color:var(--bink);border-color:var(--bline)">See pricing</button></div>
+   <p class="meta-b"><span class="dot"></span>Built on Meta’s official WhatsApp Business Platform (Cloud API)</p>
+   <div class="facts"><div><b>1</b><span class="mute">number for the whole team</span></div><div><b>5</b><span class="mute">pipeline stages, customisable</span></div><div><b>0</b><span class="mute">installs, works in the browser</span></div></div>
+  </div>
+  <div class="mwrapo">
+   <div class="stk s1" aria-hidden="true"><span class="sd" style="background:#d2f3e3">₹</span><span><b>Payment received</b><br>₹2,400 from Arun R.</span></div>
+   <div class="stk s2" aria-hidden="true"><span class="sd" style="background:#e2dbff">@</span><span><b>Kavin mentioned you</b><br>in Priya K.</span></div>
+   <div class="stk s3" aria-hidden="true"><span class="sd" style="background:#ffd6e3">+</span><span><b>New lead</b><br>Sneha V. from Instagram</span></div>
+   <div class="mock" aria-label="Preview of the ChatNest inbox">
+   <div class="bar"><span></span><span></span><span></span></div>
+   <div class="mgrid">
+    <div class="mcol">
+     <div class="mrow on"><span class="av" style="background:#ffd1df">PK</span><div><b>Priya K.</b><br>Is the blue size M back?</div></div>
+     <div class="mrow"><span class="av" style="background:#cdeaff">AR</span><div><b>Arun R.</b><br>Sent the payment ✓</div></div>
+     <div class="mrow"><span class="av" style="background:#d9f0e4">MS</span><div><b>Meena S.</b><br>Can you deliver Friday?</div></div>
+     <div class="mrow"><span class="av" style="background:#fde8c8">JD</span><div><b>John D.</b><br>Need bulk quote for 40</div></div>
+    </div>
+    <div class="mcol" style="display:flex;flex-direction:column">
+     <b>Priya K.</b><span style="color:#4a6b5f">Assigned to Kavin · Lead</span>
+     <div style="flex:1;margin-top:8px">
+      <div class="bub">Hi! Is the blue kurta in size M back in stock?</div>
+      <div class="bub me">Yes, it came in today. Shall I reserve one for you?</div>
+      <div class="bub">Please do, and send the payment link 🙏</div>
+      <div class="bub me">Done! Link sent. Delivery in 2 days.</div>
+      <div class="bub typing"><i></i><i></i><i></i></div>
+     </div>
+     <div style="border:1px solid #d3ecdc;border-radius:10px;padding:8px;color:#4a6b5f">Type a reply…</div>
+    </div>
+    <div class="mcol">
+     <b>Contact</b><br>+91 98400 55501<br><span class="tag hot">Hot lead</span><span class="tag">Repeat</span>
+     <p style="margin:12px 0 4px"><b>Deal</b></p><span style="font-size:24px;font-weight:300">₹2,400</span><br>Stage: Negotiation
+     <p style="margin:12px 0 4px"><b>Follow-up</b></p>Tomorrow, 11:00
+    </div>
+   </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="band deco" id="features">
+ <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
+ <div class="wrap">
+  <h2>Built for teams that sell on WhatsApp</h2>
+  <p class="mute">Everything a shop, agency or service business needs once WhatsApp becomes the main sales channel.</p>
+  <div class="feat" id="featList"></div>
+ </div>
+</section>
+
+<section class="band" id="how" style="background:var(--soft)">
+ <div class="wrap">
+  <h2>Live in an afternoon</h2>
+  <div class="steps" id="stepList"></div>
+ </div>
+</section>
+
+<section class="band" id="all">
+ <div class="wrap">
+  <h2>Everything included</h2>
+  <p class="mute">Everything below works today in the live demo, except custom fields and branding, which come with the Custom plan.</p>
+  <div class="allf" id="allList"></div>
+ </div>
+</section>
+
+<section class="band" id="pricing" style="background:var(--soft)">
+ <div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+   <div><h2>Simple pricing per workspace</h2>
+   <p class="mute small" style="margin:0">Pay monthly, no yearly commitment. WhatsApp conversation charges from Meta are billed separately.</p></div>
+  </div>
+  <div class="plans" id="planList"></div>
+  <h3 style="margin-top:44px">Compare plans</h3>
+  <div class="scroll"><table class="cmp" id="cmp"></table></div>
+  <p class="mute small">* Meta lets a new business register 2 WhatsApp numbers, and can raise the limit, up to 20, once your business qualifies. Each number is approved by Meta separately, and each customer chat stays on the number the customer messaged. On Business and Custom plans, a super admin manages every number and decides which team works on which number.</p>
+
+  <div class="cost" id="cost">
+   <div>
+    <h3 style="font-size:26px;font-weight:300">What you pay each month</h3>
+    <p class="mute">ChatNest connects to Meta’s official WhatsApp Business Platform. Your bill has two parts: the ChatNest plan, and Meta’s own message charges.</p>
+    <ol class="paysteps">
+     <li><b>Your ChatNest plan</b><span>A fixed monthly fee for the plan you choose.</span></li>
+     <li><b>Up to 1,000 messages a month</b><span>Included in your plan at no extra charge.</span></li>
+     <li><b>After 1,000 messages</b><span>Meta charges for each extra message. This is added to your bill on top of the plan.</span></li>
+     <li><b>Extra team members</b><span>Each user beyond your plan’s limit costs ₹699 a month. Growth and Business include 10 users.</span></li>
+     <li><b>Broadcasts</b><span>Broadcasts use marketing templates. Meta charges for every broadcast message delivered, so they are billed as extra too.</span></li>
+    </ol>
+    <p class="mute small">Meta sets its per-message rates by country and message type and can change them. See <a href="https://developers.facebook.com/docs/whatsapp/pricing">Meta’s pricing page</a> for current rates.</p>
+   </div>
+   <form class="box" id="calc">
+    <h3>Estimate your monthly bill</h3>
+    <label for="kPlan">Plan</label><select id="kPlan"><option value="999">Starter, ₹999</option><option value="2999" selected>Growth, ₹2,999</option><option value="7999">Business, ₹7,999</option></select>
+    <label for="kUsers">Team members</label><input id="kUsers" type="number" min="1" step="1" value="12">
+    <label for="kMsg">Messages per month, not counting broadcasts</label><input id="kMsg" type="number" min="0" step="100" value="1500">
+    <label for="kBc">Broadcast messages per month</label><input id="kBc" type="number" min="0" step="100" value="500">
+    <label for="kRate">Meta’s rate per message (₹)</label><input id="kRate" type="number" min="0" step="0.01" value="0.80">
+    <p class="mute small" style="margin:6px 0 0">Example rate only. Use the current rate from Meta for your country.</p>
+    <div id="kOut" style="margin-top:16px"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--soft)">
+ <div class="wrap" style="max-width:820px">
+  <h2>Questions</h2>
+  <div id="faqList"></div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap grid2">
+  <div>
+   <h2>Get started or ask for a custom setup</h2>
+   <p class="mute">Tell us about your business and what you want to customise. We will set up your workspace, import your contacts and train your team.</p>
+   <div class="ctile"><b>Email</b><a href="mailto:viyacraze@gmail.com">viyacraze@gmail.com</a></div>
+   <div class="ctile"><b>Phone and WhatsApp</b><span>+91 91410 73918</span><a class="wa" href="https://wa.me/919141073918" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
+   <div class="ctile"><b>Sign in</b><span class="mute">Coming soon on the ChatNest domain. Until then, contact us to get your workspace set up.</span></div>
+  </div>
+  <form class="box" id="cForm">
+   <div class="grid2" style="gap:0 14px">
+    <div><label for="cName">Your name</label><input id="cName" required autocomplete="name"></div>
+    <div><label for="cBiz">Business name</label><input id="cBiz" required autocomplete="organization"></div>
+    <div><label for="cPhone">WhatsApp number</label><input id="cPhone" required type="tel" autocomplete="tel"></div>
+    <div><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email"></div>
+    <div><label for="cSize">Team size</label><select id="cSize"><option>Just me</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></div>
+    <div><label for="cPlan">Plan</label><select id="cPlan"><option>Not sure yet</option><option>Starter</option><option>Growth</option><option>Business</option><option>Custom</option></select></div>
+   </div>
+   <label>What do you want customised?</label>
+      <div class="chips" id="cNeeds"></div>
+   <label for="cMsg">Anything else</label><textarea id="cMsg" rows="3"></textarea>
+   <p class="small mute" style="margin:12px 0 0">By sending this form you agree to our <a href="#privacy">privacy policy</a>.</p>
+   <button class="pri" style="margin-top:10px;width:100%">Prepare enquiry</button>
+   <div id="cDone" class="prev" style="margin-top:14px" hidden></div>
+  </form>
+ </div>
+</section>
+
+<section class="band dark">
+ <div class="wrap" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+  <div><h2 style="color:var(--bink)">See it with real-looking data</h2><p class="mute" style="margin:0">The demo opens with sample chats, leads and contacts. Try replying, dragging a deal or sending a broadcast.</p></div>
+  <button class="pri" data-go="app">Open the CRM demo</button>
+ </div>
+</section>
+
+<section class="band" id="privacy">
+ <div class="wrap legal">
+  <p><a href="#home">← Back to ChatNest</a></p>
+  <h1>Privacy policy</h1>
+  <p class="mute">Last updated 28 December 2026. Draft, to be reviewed before launch.</p>
+  <p>This policy explains how Via IT Services (“we”, “us”), the company behind ChatNest, collects, uses and protects personal data when you visit this website or use the ChatNest WhatsApp CRM. We follow India’s Digital Personal Data Protection Act, 2023, and the policies of Meta’s WhatsApp Business Platform.</p>
+  <h2>Who we are</h2>
+  <p>Via IT Services, #114, 33rd Main, Narashimaswamy Layout, Laggere, Bangalore - 560096. Contact for privacy questions: <a href="mailto:viyacraze@gmail.com">viyacraze@gmail.com</a>, +91 91410 73918.</p>
+  <h2>What we collect</h2>
+  <ul>
+   <li><b>From you as our customer:</b> your name, business name, phone number, email, billing details and the details you give in our contact form.</li>
+   <li><b>From your workspace:</b> the contacts, WhatsApp messages, notes, tags, deal values and files that you and your team store in ChatNest.</li>
+   <li><b>Usage data:</b> login times, device and browser type, IP address and the actions taken in the app, used to keep the service secure and working.</li>
+  </ul>
+  <h2>How WhatsApp messages are handled</h2>
+  <p>ChatNest sends and receives messages through Meta’s official WhatsApp Business Platform (Cloud API). Messages pass through Meta’s systems, and Meta processes them under its own terms and privacy policy. We do not read your customers’ conversations except when you ask us for support, or when the law requires it.</p>
+  <h2>Your role and ours</h2>
+  <p>For the data of your own customers that you store in ChatNest, you are the data fiduciary (controller) and we process it on your behalf. You are responsible for having your customers’ consent to message them on WhatsApp, and for following WhatsApp’s Business and Commerce policies.</p>
+  <h2>How we use data</h2>
+  <ul>
+   <li>To provide, maintain and improve ChatNest.</li>
+   <li>To set up your account, bill you and send service updates.</li>
+   <li>To answer enquiries and support requests.</li>
+   <li>To keep the service secure and prevent misuse.</li>
+  </ul>
+  <p>We do not sell personal data, and we do not use your customers’ data for our own marketing.</p>
+  <h2>Who we share it with</h2>
+  <ul>
+   <li>Meta, to deliver WhatsApp messages.</li>
+   <li>Hosting, payment and email providers who work for us under contract.</li>
+   <li>Authorities, when the law requires it.</li>
+  </ul>
+  <h2>How long we keep it</h2>
+  <p>We keep workspace data while your account is active. After you close your account, we delete or anonymise it within <span class="blank">number of days to be decided</span>, unless the law requires us to keep it longer.</p>
+  <h2>Security</h2>
+  <p>Data is encrypted in transit, access is limited to authorised staff, and each workspace’s data is kept separate. Super admins and team roles control who can see which numbers and chats.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your personal data, withdraw consent, or name someone to act for you. Write to us at the contact above. If you are not satisfied with our answer, you can complain to the Data Protection Board of India.</p>
+  <h2>Cookies and local storage</h2>
+  <p>This website uses your browser’s local storage only to keep the demo working. The demo data stays on your device and is not sent to us.</p>
+  <h2>Changes</h2>
+  <p>If we change this policy, we will update the date above and tell customers about important changes by email or in the app.</p>
+  <h2>Grievance officer</h2>
+  <p>Name: Priyadarshni. Email: <a href="mailto:priyadarshni.s.02@gmail.com">priyadarshni.s.02@gmail.com</a>.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap foot">
+  <div><a class="logo" href="#home" style="color:var(--bink)"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6a52 52 0 1 1-26 97L10 112l8-22A52 52 0 0 1 60 6z" fill="#25c76a"/><path d="M60 6a52 52 0 0 1 46 28A52 52 0 0 0 14 50 52 52 0 0 1 60 6z" fill="#3ee07f" opacity=".6"/><ellipse cx="41" cy="52" rx="8" ry="10" fill="#fff"/><ellipse cx="60" cy="48" rx="8" ry="10" fill="#fff"/><ellipse cx="79" cy="52" rx="8" ry="10" fill="#ff7a59"/><path d="M28 64c6 18 18 26 32 26s26-8 32-26" fill="none" stroke="#063b30" stroke-width="7" stroke-linecap="round"/><path d="M32 74l10 6M44 80l10 3M66 83l10-3M78 80l10-6" stroke="#063b30" stroke-width="4" stroke-linecap="round"/></svg><span>Chat<span style="color:#1fa463">Nest</span></span></a><p class="small" style="margin-top:10px">WhatsApp CRM for growing teams.<br>A product by Via IT Services.</p></div>
+  <div><b style="color:var(--bink)">Product</b><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#app">Demo</a></div>
+  <div><b style="color:var(--bink)">Company</b><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><span class="small">viyacraze@gmail.com<br>+91 91410 73918</span></div>
+  <div class="small">ChatNest connects to Meta’s official WhatsApp Business Platform. WhatsApp and Meta are trademarks of Meta Platforms, Inc. ChatNest is a product of Via IT Services and is not affiliated with or endorsed by Meta.</div>
+ </div>
+</footer>
+</div>
+
+<div id="app">
+ <header class="nav">
+  <a class="logo" href="#home"><svg class="mk" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6a52 52 0 1 1-26 97L10 112l8-22A52 52 0 0 1 60 6z" fill="#25c76a"/><path d="M60 6a52 52 0 0 1 46 28A52 52 0 0 0 14 50 52 52 0 0 1 60 6z" fill="#3ee07f" opacity=".6"/><ellipse cx="41" cy="52" rx="8" ry="10" fill="#fff"/><ellipse cx="60" cy="48" rx="8" ry="10" fill="#fff"/><ellipse cx="79" cy="52" rx="8" ry="10" fill="#ff7a59"/><path d="M28 64c6 18 18 26 32 26s26-8 32-26" fill="none" stroke="#063b30" stroke-width="7" stroke-linecap="round"/><path d="M32 74l10 6M44 80l10 3M66 83l10-3M78 80l10-6" stroke="#063b30" stroke-width="4" stroke-linecap="round"/></svg><span>Chat<span style="color:#1fa463">Nest</span></span></a>
+  <span style="flex:1;color:var(--bmute)" class="small">Demo workspace · sample data, saved only in this browser</span>
+  <button id="resetBtn">Reset demo</button>
+  <button data-go="home">Home</button>
+ </header>
+ <div class="shell">
+  <aside class="side" id="side"></aside>
+  <main class="view" id="view"></main>
+ </div>
+</div>
+
+<dialog id="dlg"><form id="dlgForm" method="dialog">
+ <h3 id="dlgTitle">Add contact</h3>
+ <label for="fName">Name</label><input id="fName" required>
+ <label for="fPhone">WhatsApp number</label><input id="fPhone" required placeholder="+91 98400 00000">
+ <label for="fTags">Tags (comma separated)</label><input id="fTags" placeholder="Lead, Repeat">
+ <label for="fValue">Deal value (₹)</label><input id="fValue" type="number" min="0" value="0">
+ <div class="row"><button type="button" id="dlgCancel">Cancel</button><button class="pri" type="submit">Save</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const icon=d=>`<svg viewBox="0 0 40 40" fill="none" stroke="var(--sky)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+/* ---------- landing content ---------- */
+const feats=[
+ ['Shared team inbox','Everyone works from one WhatsApp number. Assign chats, see who is replying so customers never get two answers.','<path d="M6 10h28v18H16l-8 6v-6H6z"/><path d="M13 17h14M13 22h9"/>'],
+ ['Private notes and @mentions','Leave team-only notes inside any chat and @mention a teammate to pull them in. Customers never see them, and mentions land in each person’s Mentions tab.','<path d="M8 6h18l8 8v20H8z"/><path d="M26 6v8h8"/><circle cx="20" cy="24" r="4"/><path d="M24 24c0 3 4 3 4 0a8 8 0 1 0-3 6"/>'],
+ ['Sales pipeline','Drag each customer from New to Won. Deal values add up per stage so you know what this month looks like.','<path d="M6 8h28l-10 12v10l-8 4V20z"/>'],
+ ['Contacts and tags','Every number becomes a contact with tags, notes and full chat history. Filter by tag to find the right people fast.','<circle cx="20" cy="14" r="6"/><path d="M8 34c2-7 7-10 12-10s10 3 12 10"/>'],
+ ['Broadcasts','Send an approved template to a tagged list, with the customer’s name filled in. See how many it went to.','<path d="M6 18v6l20 8V10z"/><path d="M30 15c3 2 3 8 0 10"/>'],
+ ['Quick replies','Save answers you type every day, like prices, delivery times and payment details, and insert them in one tap.','<path d="M22 4 8 22h11l-2 14 14-18H20z"/>'],
+ ['Works on any device','Runs in the browser on a laptop, tablet or phone, so your team can reply to customers from the shop floor or on the move.','<rect x="6" y="8" width="22" height="16" rx="2"/><path d="M12 30h10"/><rect x="26" y="14" width="10" height="18" rx="2"/>'],
+ ['Follow-up reminders','Set a follow-up on any chat. Due follow-ups rise to the top of the inbox so leads do not go cold.','<circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/>']
+];
+$('#featList').innerHTML=feats.map(([t,d,p])=>`<div class="fc">${icon(p)}<h3>${t}</h3><p class="mute">${d}</p></div>`).join('');
+const steps=[['Connect your number','Link your WhatsApp Business number through the official Cloud API.'],['Invite your team','Add agents and decide who handles sales and who handles support.'],['Import contacts','Upload a CSV or let contacts build up as customers message you.'],['Start selling','Reply, tag, move deals and send your first broadcast.']];
+$('#stepList').innerHTML=steps.map(([t,d],i)=>`<div><span class="mute small">Step ${i+1}</span><b>${t}</b><span class="mute">${d}</span></div>`).join('');
+const groups=[
+ ['Shared inbox',['One WhatsApp number for the whole team','Assign each chat to a teammate','Unread counts per chat','Search across names, numbers and messages','Chats with a follow-up stay on top','Read ticks on sent messages']],
+ ['Team collaboration',['Private notes customers never see','@mention teammates with name suggestions','Mentions tab with unread count','Notified alert when you tag someone','Automatic note when a chat is reassigned']],
+ ['Sales pipeline',['Five stages: New, Contacted, Negotiation, Won, Lost','Drag and drop deals between stages','Deal value on every contact','Totals per stage, open value and win rate','Follow-up date and notes per customer']],
+ ['Contacts',['Contact list with tags','Filter by tag and search by name or number','Add and delete contacts','Open any contact’s chat in one click','Custom fields on request']],
+ ['Broadcasts and replies',['Send a template to contacts by tag','Customer’s first name filled in with {name}','Live preview before sending','Broadcast history','Quick replies you can add, edit and delete']],
+ ['Works everywhere',['Runs in any browser, no install','Laptop, tablet and phone layouts','Light and dark mode','Your branding and custom setup on the Custom plan']]
+];
+$('#allList').innerHTML=groups.map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const plans=[
+ {n:'Starter',p:999,s:'For a solo seller',l:['1 WhatsApp number','2 team members included','1,000 contacts','Shared inbox and quick replies','Contacts and tags']},
+ {n:'Growth',p:2999,s:'For small teams',b:1,l:['1 WhatsApp number','10 team members included','Unlimited contacts','Private notes and @mentions','Sales pipeline and broadcasts','Follow-up reminders']},
+ {n:'Business',p:7999,s:'For larger teams',l:['Up to 2 WhatsApp numbers, more with Meta approval','Super admin to manage every number','All numbers in one shared inbox','10 team members included','Everything in Growth','Roles and permissions','API and webhooks','Priority support']},
+ {n:'Custom',s:'Built around your business',l:['Super admin for all your numbers','Custom contact fields and pipeline stages','Your logo and colours','Integrations with your tools','Data import and team training','Dedicated support']}
+];
+function drawPlans(){
+ $('#planList').innerHTML=plans.map(x=>`<div class="plan${x.b?' best':''}">${x.b?'<span class="pop">Most popular</span>':''}<h3>${x.n}</h3><span class="mute">${x.s}</span>
+ <p style="margin:16px 0 0">${x.p?`<span class="price">₹${x.p.toLocaleString('en-IN')}</span> <span class="mute">/ month</span><br><span class="mute small">billed monthly</span>`:'<span class="price" style="font-size:34px">Let’s talk</span><br><span class="mute small">priced to your needs</span>'}</p>
+ <ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul><button class="${x.b?'pri':''}" data-plan="${x.n}">${x.p?'Start with '+x.n:'Contact us'}</button></div>`).join('');
+}
+drawPlans();
+function calc(){
+ const n=i=>Math.max(0,+$(i).value||0),plan=n('#kPlan'),r=n('#kRate'),ex=Math.max(0,n('#kMsg')-1000),xm=ex*r,bc=n('#kBc')*r,inc=plan===999?2:10,xu=Math.max(0,Math.round(n('#kUsers'))-inc),uc=xu*699,tot=plan+uc+xm+bc;
+ const rows=[['ChatNest plan',plan,'#8b7cf0'],[`Extra team members (${xu} × ₹699)`,uc,'#ffc59e'],[`Extra messages (${ex.toLocaleString('en-IN')} over 1,000)`,xm,'#7fd9b0'],['Broadcast messages',bc,'var(--pink)']];
+ const f=v=>'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:0});
+ $('#kOut').innerHTML=rows.map(([l,v,c])=>`<div class="kr"><span>${l}</span><b>${f(v)}</b><i style="width:${tot?v/tot*100:0}%;background:${c}"></i></div>`).join('')+`<div class="kt"><span>Estimated total</span><b>${f(tot)} / month</b></div>`;
+}
+calc();
+const cmpRows=[['WhatsApp numbers','1','1','Up to 2*','As Meta allows*'],['Super admin across numbers',0,0,1,1],['Team members included','2','10','10','As agreed'],['Each extra team member','₹699 / month','₹699 / month','₹699 / month','As agreed'],['Contacts','1,000','Unlimited','Unlimited','Unlimited'],['Messages included each month','1,000','1,000','1,000','1,000'],['Shared inbox and quick replies',1,1,1,1],['Contacts, tags and search',1,1,1,1],['Private notes and @mentions',0,1,1,1],['Sales pipeline',0,1,1,1],['Broadcasts',0,1,1,1],['Follow-up reminders',0,1,1,1],['Roles and permissions',0,0,1,1],['API and webhooks',0,0,1,1],['Custom fields and stages',0,0,0,1],['Your branding',0,0,0,1],['Onboarding and training',0,0,0,1]];
+$('#cmp').innerHTML=`<thead><tr><th class="name">Feature</th>${plans.map(x=>`<th>${x.n}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([f,...v])=>`<tr><td class="name">${f}</td>${v.map(x=>`<td>${x===1?'<span class="yes">✓</span>':x===0?'<span class="mute">–</span>':x}</td>`).join('')}</tr>`).join('')}</tbody>`;
+const faqs=[
+ ['Do I need the WhatsApp Business API?','Yes. A shared multi-agent inbox needs the official WhatsApp Business Platform (Cloud API). ChatNest walks you through connecting a number.'],
+ ['Can I keep using WhatsApp on my phone?','A number connected to the Cloud API is used through the CRM rather than the regular phone app. Many businesses use a separate number for this.'],
+ ['What does a broadcast cost?','Broadcasts are sent as marketing templates, and Meta charges for every broadcast message delivered. That charge is added to your monthly bill on top of your plan. Rates vary by country.'],
+ ['Can I use more than one WhatsApp number?','Yes. The Business plan includes up to 2 numbers, and the Custom plan as many as Meta allows. Meta lets a new business register 2 numbers and can raise the limit once your business qualifies. Chats from all numbers appear in one shared inbox, labelled by number. Each number is verified with Meta, and a super admin in ChatNest manages all of them: who works on which number, and who can see which chats.'],
+ ['How many team members can I add?','Starter includes 2 users, and Growth and Business include 10. Each extra user costs ₹699 a month, added to your monthly bill.'],
+ ['What happens after 1,000 messages?','Your plan includes up to 1,000 messages a month. After that, Meta charges for each extra message, and we add it to your monthly bill. Use the estimator in the pricing section to see a typical total.'],
+ ['Can ChatNest be customised for my business?','Yes. On the Custom plan we add your own contact fields and pipeline stages, your logo and colours, and connect the tools you already use. Tell us what you need in the contact form.'],
+ ['Is this demo connected to WhatsApp?','No. The demo uses sample data saved only in your browser. Nothing is sent to real numbers.']
+];
+const needs=['Contact fields','Pipeline stages','Logo and colours','Integrations','Contact import','Team training'];
+$('#cNeeds').innerHTML=needs.map((n,i)=>`<label><input type="checkbox" id="need${i}" value="${n}">${n}</label>`).join('');
+$('#faqList').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p class="mute" style="margin:10px 0 0">${a}</p></details>`).join('');
+
+/* ---------- CRM state ---------- */
+const KEY='chatnest-demo-v1';
+const STAGES=['New','Contacted','Negotiation','Won','Lost'];
+const COLORS=['#ffd1df','#cdeaff','#d9f0e4','#fde8c8','#e6dcff','#d0f4f4'];
+const now=()=>new Date();
+const hm=d=>new Date(d).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const ago=m=>new Date(Date.now()-m*60000).getTime();
+function seed(){
+ const c=(id,name,phone,tags,stage,value,owner,msgs,unread,follow)=>({id,name,phone,tags,stage,value,owner,msgs,unread,follow,notes:''});
+ return {
+  view:'inbox',active:'c1',mode:'reply',search:'',tagFilter:'',
+  agents:['Kavin','Divya','You'],
+  contacts:[
+   c('c1','Priya K.','+91 98400 55501',['Hot lead','Repeat'],'Negotiation',2400,'Kavin',[
+     {f:'them',t:'Hi! Is the blue kurta in size M back in stock?',at:ago(52)},
+     {f:'me',t:'Yes, it came in today. Shall I reserve one for you?',at:ago(48)},
+     {f:'them',t:'Please do. Also do you have the same in green?',at:ago(6)},
+     {f:'note',by:'Kavin',t:'@Divya can we give her 5% off on the green one? She is a repeat buyer.',at:ago(4)}],1,'Tomorrow 11:00'),
+   c('c2','Arun R.','+91 98400 55502',['Customer'],'Won',5600,'Divya',[
+     {f:'me',t:'Your total is ₹5,600. Payment link: pay.example/inv-2291',at:ago(190)},
+     {f:'them',t:'Sent the payment ✓',at:ago(25)}],1,''),
+   c('c3','Meena S.','+91 98400 55503',['Lead'],'Contacted',1800,'Kavin',[
+     {f:'them',t:'Can you deliver to Anna Nagar by Friday?',at:ago(80)}],1,'Today 17:00'),
+   c('c4','John D.','+91 98400 55504',['Wholesale','Hot lead'],'New',36000,'You',[
+     {f:'them',t:'Hello, I need a bulk quote for 40 cotton shirts.',at:ago(140)},
+     {f:'them',t:'Mixed sizes, white and navy.',at:ago(139)},
+     {f:'note',by:'Divya',t:'@You please send him the wholesale quote today, he buys every quarter.',at:ago(120)}],2,''),
+   c('c5','Fathima N.','+91 98400 55505',['Repeat'],'Won',3200,'Divya',[
+     {f:'them',t:'Got the parcel, thank you!',at:ago(1500)},
+     {f:'me',t:'Glad you liked it! Here’s 10% off your next order: THANKS10',at:ago(1490)}],0,''),
+   c('c6','Ravi P.','+91 98400 55506',['Lead'],'Lost',900,'Kavin',[
+     {f:'them',t:'Too expensive for me, maybe later.',at:ago(4300)}],0,''),
+   c('c7','Sneha V.','+91 98400 55507',['Lead','Instagram'],'New',1500,'You',[
+     {f:'them',t:'Saw your post on Instagram. What are the prices?',at:ago(15)}],1,''),
+   c('c8','Karthik M.','+91 98400 55508',['Customer'],'Negotiation',7200,'Divya',[
+     {f:'them',t:'If I take 3 sarees can you do ₹7,000?',at:ago(300)},
+     {f:'me',t:'Let me check with the owner and get back today.',at:ago(290)},
+     {f:'note',by:'You',t:'@Divya owner approved ₹7,000 for 3 sarees. Go ahead.',at:ago(200)}],0,'Today 18:30')
+  ],
+  templates:[
+   {id:'t1',name:'Price list',text:'Hi {name}! Kurtas start at ₹1,200 and sarees at ₹2,400. Want me to send photos of the latest collection?'},
+   {id:'t2',name:'Payment details',text:'You can pay by UPI to shop@upi or use this link: pay.example/checkout. Please share a screenshot once done 🙏'},
+   {id:'t3',name:'Delivery time',text:'Delivery inside the city takes 1–2 days. Other cities take 3–5 days.'},
+   {id:'t4',name:'Festival offer',text:'Hi {name}, our festival sale is live! Flat 20% off on all sarees till Sunday.'}
+  ],
+  broadcasts:[{id:'b1',name:'Festival offer',tag:'Repeat',sent:2,at:ago(2880)}]
+ };
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.contacts)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2400)};
+const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const col=id=>COLORS[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+const last=c=>c.msgs[c.msgs.length-1];
+const get=id=>S.contacts.find(c=>c.id===id);
+const allTags=()=>[...new Set(S.contacts.flatMap(c=>c.tags))].sort();
+const fill=(t,c)=>t.replace(/\{name\}/g,c.name.split(' ')[0]);
+
+const views={inbox:'Inbox',mentions:'Mentions',pipeline:'Pipeline',contacts:'Contacts',broadcast:'Broadcasts',templates:'Quick replies'};
+function side(){
+ const un=S.contacts.reduce((a,c)=>a+c.unread,0),mu=myMentions().filter(x=>!x.m.read).length;
+ $('#side').innerHTML=Object.entries(views).map(([k,v])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${v}${k==='inbox'&&un?`<span class="cnt">${un}</span>`:''}${k==='mentions'&&mu?`<span class="cnt">${mu}</span>`:''}</button>`).join('')+
+ `<div class="sp" style="margin-top:auto;padding:10px;font-size:14px;color:var(--bmute)">Team: ${S.agents.map(esc).join(', ')}</div>`;
+}
+function render(){side();({inbox,mentions,pipeline,contacts,broadcast,templates})[S.view]();save()}
+
+/* inbox */
+function inbox(){
+ const q=S.search.toLowerCase();
+ const list=S.contacts.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)||c.msgs.some(m=>m.t.toLowerCase().includes(q)))
+  .sort((a,b)=>(b.follow?1:0)-(a.follow?1:0)||last(b).at-last(a).at);
+ const c=get(S.active)||S.contacts[0];
+ $('#view').innerHTML=`<div class="top"><h2>Inbox</h2><span class="mute small">Chats with a follow-up stay on top</span></div>
+ <div class="inbox">
+  <div class="clist"><div class="s"><input id="q" type="search" placeholder="Search chats" value="${esc(S.search)}" aria-label="Search chats"></div>
+   ${list.map(x=>`<button class="ci${x.id===c.id?' on':''}" data-c="${x.id}"><span class="av" style="background:${col(x.id)}">${esc(ini(x.name))}</span><span class="t"><b><span>${esc(x.name)}</span><small class="mute">${hm(last(x).at)}</small></b><span>${last(x).f==='me'?'You: ':last(x).f==='note'?'Note: ':''}${esc(last(x).t)}</span>${x.follow?`<span style="color:light-dark(#c2416f,#ffb3c7)">Follow up ${esc(x.follow)}</span>`:''}</span>${x.unread?`<span class="u">${x.unread}</span>`:''}</button>`).join('')||'<p class="mute" style="padding:12px">No chats match.</p>'}
+  </div>
+  <div class="conv">
+   <div class="ch"><span class="av" style="background:${col(c.id)}">${esc(ini(c.name))}</span><div style="flex:1"><b>${esc(c.name)}</b><br><span class="mute small">${esc(c.phone)} · ${esc(c.stage)}</span></div>
+    <select id="owner" aria-label="Assigned to" style="width:auto">${S.agents.map(a=>`<option ${a===c.owner?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
+   <div class="msgs" id="msgs">${c.msgs.map(m=>`<div class="m ${m.f==='me'?'me':''} ${m.f==='note'?'note':''}">${m.f==='note'?`<b>${esc(m.by||'You')} · private note</b><br>`:''}${m.f==='note'?hl(m.t):esc(m.t)}<small>${hm(m.at)}${m.f==='me'?' ✓✓':''}</small></div>`).join('')}</div>
+   <div class="qr">${S.templates.map(t=>`<button data-t="${t.id}">${esc(t.name)}</button>`).join('')}</div>
+   <div class="modes"><button type="button" data-mode="reply" class="${S.mode!=='note'?'on':''}">Reply to customer</button><button type="button" data-mode="note" class="${S.mode==='note'?'on':''}">Private note</button></div>
+   <form class="comp${S.mode==='note'?' notemode':''}" id="comp"><div class="mwrap"><div id="mpop" class="mpop" hidden></div><input id="msg" placeholder="${S.mode==='note'?'Note for your team, type @ to mention':'Type a reply'}" autocomplete="off" aria-label="Message"></div><button class="pri">${S.mode==='note'?'Add note':'Send'}</button></form>
+  </div>
+  <div class="pane">
+   <h3>${esc(c.name)}</h3><div>${c.tags.map(t=>`<span class="tag${t==='Hot lead'?' hot':''}">${esc(t)}</span>`).join('')}</div>
+   <label for="stage">Stage</label><select id="stage">${STAGES.map(s=>`<option ${s===c.stage?'selected':''}>${s}</option>`).join('')}</select>
+   <label for="val">Deal value (₹)</label><input id="val" type="number" min="0" value="${Number(c.value)||0}">
+   <label for="fol">Follow-up</label><input id="fol" value="${esc(c.follow)}" placeholder="e.g. Tomorrow 11:00">
+   <label for="notes">Notes</label><textarea id="notes" rows="4">${esc(c.notes)}</textarea>
+  </div>
+ </div>`;
+ if(c.unread){c.unread=0;side();save()}
+ const m=$('#msgs');m.scrollTop=m.scrollHeight;
+}
+function send(kind){
+ const c=get(S.active),i=$('#msg'),t=i.value.trim();if(!t)return;
+ c.msgs.push(kind==='note'?{f:'note',by:'You',t,at:Date.now()}:{f:kind,t,at:Date.now()});i.value='';render();$('#msg').focus();
+ if(kind==='note'){const who=[...new Set((t.match(/@(\w+)/g)||[]).map(x=>x.slice(1)).filter(n=>S.agents.includes(n)&&n!=='You'))];if(who.length)toast(who.join(', ')+' notified');}
+ if(kind==='me'){const id=c.id;setTimeout(()=>{const x=get(id);if(!x)return;x.msgs.push({f:'them',t:['Okay, thank you!','Got it 👍','Sounds good. Will confirm soon.','Can you share a photo?'][Math.floor(Math.random()*4)],at:Date.now()});if(S.active!==id||S.view!=='inbox')x.unread++;render()},2200)}
+}
+
+/* notes and mentions */
+function hl(t){return esc(t).replace(/@(\w+)/g,(m,n)=>S.agents.includes(n)?`<span class="mention">@${n}</span>`:m)}
+function myMentions(){return S.contacts.flatMap(c=>c.msgs.filter(m=>m.f==='note'&&m.by!=='You'&&/@You\b/.test(m.t)).map(m=>({c,m}))).sort((a,b)=>b.m.at-a.m.at)}
+function mentionPop(){
+ const i=$('#msg'),pop=$('#mpop'),q=(i.value.slice(0,i.selectionStart).match(/@(\w*)$/)||[])[1];
+ const l=q===undefined?[]:S.agents.filter(a=>a.toLowerCase().startsWith(q.toLowerCase()));
+ pop.hidden=!l.length;pop.innerHTML=l.map(a=>`<button type="button" data-mention="${esc(a)}"><span class="av" style="background:${col(a)}">${esc(ini(a))}</span>${esc(a)}</button>`).join('');
+}
+function pickMention(n){
+ if(!n)return;const i=$('#msg'),p=i.selectionStart,b=i.value.slice(0,p).replace(/@\w*$/,'@'+n+' ');
+ const v=b+i.value.slice(p);$('#mpop').hidden=true;
+ if(S.mode!=='note'){S.mode='note';render()}
+ const k=$('#msg');k.value=v;k.focus();k.setSelectionRange(b.length,b.length);
+}
+function mentions(){
+ const l=myMentions();
+ $('#view').innerHTML=`<div class="top"><h2>Mentions</h2><span class="mute small">Private notes where a teammate tagged @You</span></div>
+ ${l.map(({c,m})=>`<div class="box mrow2${m.read?'':' unread'}"><span class="av" style="background:${col(m.by)}">${esc(ini(m.by))}</span><div style="flex:1"><b>${esc(m.by)}</b> <span class="mute small">in ${esc(c.name)} · ${hm(m.at)}</span><p style="margin:6px 0 0">${hl(m.t)}</p></div><button data-open="${c.id}">Open chat</button></div>`).join('')||'<div class="box">No mentions yet. When a teammate writes @You in a private note, it shows up here.</div>'}`;
+ l.forEach(x=>x.m.read=true);save();setTimeout(side,1500);
+}
+
+/* pipeline */
+function pipeline(){
+ const open=S.contacts.filter(c=>!['Won','Lost'].includes(c.stage)),won=S.contacts.filter(c=>c.stage==='Won');
+ const decided=S.contacts.filter(c=>['Won','Lost'].includes(c.stage)).length;
+ $('#view').innerHTML=`<div class="top"><h2>Pipeline</h2><span class="mute small">Drag a card, or change its stage below the value</span></div>
+ <div class="sum"><div><b>${inr(open.reduce((a,c)=>a+ +c.value,0))}</b><span class="mute">open deals (${open.length})</span></div><div><b style="color:light-dark(#c2416f,#ffb3c7)">${inr(won.reduce((a,c)=>a+ +c.value,0))}</b><span class="mute">won</span></div><div><b>${decided?Math.round(won.length/decided*100):0}%</b><span class="mute">win rate</span></div></div>
+ <div class="board">${STAGES.map(s=>{const cs=S.contacts.filter(c=>c.stage===s);return `<div class="colm" data-stage="${s}"><h3><span>${s}</span><span class="mute">${inr(cs.reduce((a,c)=>a+ +c.value,0))}</span></h3>
+ ${cs.map(c=>`<div class="card" draggable="true" data-id="${c.id}"><b>${esc(c.name)}</b><div class="v">${inr(c.value)}</div><span class="mute small">${esc(c.owner)}${c.follow?' · '+esc(c.follow):''}</span>
+ <select data-mv="${c.id}" aria-label="Stage for ${esc(c.name)}">${STAGES.map(x=>`<option ${x===s?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}</div>`}).join('')}</div>`;
+}
+
+/* contacts */
+function contacts(){
+ const f=S.tagFilter,q=S.search.toLowerCase();
+ const list=S.contacts.filter(c=>(!f||c.tags.includes(f))&&(!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)));
+ $('#view').innerHTML=`<div class="top"><h2>Contacts</h2><button class="pri" id="addC">Add contact</button></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><input id="cq" type="search" placeholder="Search name or number" value="${esc(S.search)}" style="flex:2 1 220px" aria-label="Search contacts">
+ <select id="tf" style="flex:1 1 160px" aria-label="Filter by tag"><option value="">All tags</option>${allTags().map(t=>`<option ${t===f?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <table class="stack"><thead><tr><th>Name</th><th>Number</th><th>Tags</th><th>Stage</th><th>Value</th><th>Owner</th><th></th></tr></thead><tbody>
+ ${list.map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.phone)}</td><td>${c.tags.map(t=>`<span class="tag${t==='Hot lead'?' hot':''}">${esc(t)}</span>`).join('')}</td><td>${esc(c.stage)}</td><td>${inr(c.value)}</td><td>${esc(c.owner)}</td><td><button data-open="${c.id}">Chat</button> <button data-del="${c.id}">Delete</button></td></tr>`).join('')}
+ </tbody></table>${list.length?'':'<p class="mute">No contacts match.</p>'}<p class="mute small">${list.length} of ${S.contacts.length} contacts</p>`;
+}
+
+/* broadcast */
+function broadcast(){
+ const tags=allTags();
+ $('#view').innerHTML=`<div class="top"><h2>Broadcasts</h2></div>
+ <div class="grid2"><form class="box" id="bForm">
+  <h3>New broadcast</h3>
+  <label for="bName">Campaign name</label><input id="bName" placeholder="e.g. Weekend sale">
+  <label>Send to contacts tagged</label><div class="chips" id="bTags">${tags.map((t,i)=>`<label><input type="checkbox" id="bt${i}" value="${esc(t)}">${esc(t)}</label>`).join('')}</div>
+  <label for="bTpl">Approved template</label><select id="bTpl">${S.templates.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
+  <p class="mute small" id="bCount" style="margin-top:12px"></p>
+  <button class="pri">Send broadcast</button>
+ </form>
+ <div><div class="prev" id="bPrev"></div>
+  <h3 style="margin-top:24px">Sent</h3>
+  <table><thead><tr><th>Campaign</th><th>Tag</th><th>Sent to</th><th>When</th></tr></thead><tbody>${S.broadcasts.slice().reverse().map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.tag)}</td><td>${b.sent}</td><td>${new Date(b.at).toLocaleDateString([], {day:'numeric',month:'short'})}</td></tr>`).join('')}</tbody></table>
+ </div></div>`;
+ bUpdate();
+}
+const bSel=()=>[...document.querySelectorAll('#bTags input:checked')].map(i=>i.value);
+const bTargets=()=>{const t=bSel();return S.contacts.filter(c=>c.tags.some(x=>t.includes(x)))};
+function bUpdate(){
+ const n=bTargets(),tp=S.templates.find(t=>t.id===$('#bTpl')?.value);if(!tp)return;
+ $('#bCount').textContent=n.length?`Will go to ${n.length} contact${n.length>1?'s':''}: ${n.map(c=>c.name).join(', ')}`:'Pick at least one tag.';
+ const who=n[0]||{name:'Priya'};
+ $('#bPrev').innerHTML=`<span class="mute small">Preview for ${esc(who.name)}</span><div class="m" style="max-width:100%;margin-top:8px">${esc(fill(tp.text,who))}</div>`;
+}
+
+/* templates */
+function templates(){
+ $('#view').innerHTML=`<div class="top"><h2>Quick replies</h2></div>
+ <div class="grid2"><form class="box" id="tForm"><h3>${S.editT?'Edit reply':'New quick reply'}</h3>
+  <label for="tName">Name</label><input id="tName" required value="${esc(S.templates.find(t=>t.id===S.editT)?.name||'')}">
+  <label for="tText">Message</label><textarea id="tText" rows="5" required>${esc(S.templates.find(t=>t.id===S.editT)?.text||'')}</textarea>
+  <p class="mute small">Use {name} to insert the customer’s first name.</p>
+  <div class="row" style="justify-content:flex-start">${S.editT?'<button type="button" id="tCancel">Cancel</button>':''}<button class="pri">Save</button></div></form>
+ <div>${S.templates.map(t=>`<div class="box" style="margin-bottom:12px"><b>${esc(t.name)}</b><p class="mute" style="margin:6px 0 10px">${esc(t.text)}</p><button data-et="${t.id}">Edit</button> <button data-dt="${t.id}">Delete</button></div>`).join('')}</div></div>`;
+}
+
+/* ---------- routing ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='app'){document.body.classList.add('inapp');render()}
+ else{document.body.classList.remove('inapp');document.body.classList.toggle('inpriv',h==='privacy');if(h==='privacy')scrollTo(0,0);else if(h&&h!=='home'){const t=document.getElementById(h);t&&t.scrollIntoView()}}
+}
+addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-go]');if(!b)return;
+ const d=b.dataset;
+ if(d.go){if(location.hash==='#'+d.go&&d.go!=='app')document.getElementById(d.go)?.scrollIntoView();location.hash=d.go;if(d.go==='home')scrollTo(0,0);return}
+ if(d.plan){$('#cPlan').value=d.plan;if(d.plan==='Custom')$('#cMsg').focus({preventScroll:true});location.hash==='#contact'?$('#contact').scrollIntoView():location.hash='contact';return}
+ if(b.id==='cCopy'){navigator.clipboard?.writeText($('#cDone pre').textContent).then(()=>toast('Enquiry copied'),()=>toast('Select the text to copy it'));return}
+ if(d.v){S.view=d.v;S.search='';render();return}
+ if(d.c){S.active=d.c;render();return}
+ if(d.t){const c=get(S.active),t=S.templates.find(x=>x.id===d.t);$('#msg').value=fill(t.text,c);$('#msg').focus();return}
+ if(d.open){S.active=d.open;S.view='inbox';S.search='';render();return}
+ if(d.del){const c=get(d.del);if(b.dataset.sure){S.contacts=S.contacts.filter(x=>x.id!==d.del);if(S.active===d.del)S.active=S.contacts[0]?.id;render();toast(c.name+' deleted')}else{b.dataset.sure=1;b.textContent='Confirm';setTimeout(()=>{b.textContent='Delete';delete b.dataset.sure},3000)}return}
+ if(d.et){S.editT=d.et;render();return}
+ if(d.dt){S.templates=S.templates.filter(t=>t.id!==d.dt);render();toast('Quick reply deleted');return}
+ if(b.id==='tCancel'){S.editT=null;render();return}
+ if(d.mode){S.mode=d.mode;render();$('#msg').focus();return}
+ if(d.mention){pickMention(d.mention);return}
+ if(b.id==='addC'){$('#dlgForm').reset();$('#dlg').showModal();return}
+ if(b.id==='dlgCancel'){$('#dlg').close();return}
+ if(b.id==='resetBtn'){if(b.dataset.sure){S=seed();S.view='inbox';render();toast('Demo data reset')}else{b.dataset.sure=1;b.textContent='Click again to reset';setTimeout(()=>{b.textContent='Reset demo';delete b.dataset.sure},3000)}return}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;
+ if(f.id==='calc'){e.preventDefault();return}
+ if(f.id==='cForm'){e.preventDefault();
+  const v=i=>$(i).value.trim(),nd=[...document.querySelectorAll('#cNeeds input:checked')].map(i=>i.value);
+  const txt=`ChatNest enquiry\nName: ${v('#cName')}\nBusiness: ${v('#cBiz')}\nWhatsApp: ${v('#cPhone')}\nEmail: ${v('#cEmail')||'-'}\nTeam size: ${v('#cSize')}\nPlan: ${v('#cPlan')}\nCustomise: ${nd.join(', ')||'-'}\nMessage: ${v('#cMsg')||'-'}`;
+  const d=$('#cDone');d.hidden=false;d.innerHTML=`<b>Thanks, ${esc(v('#cName'))}.</b><p class="small mute" style="margin:6px 0">Your enquiry isn’t sent yet. Send it to us on WhatsApp in one tap, or copy it and email it to viyacraze@gmail.com.</p><pre style="white-space:pre-wrap;margin:0 0 10px;font:inherit;font-size:14px">${esc(txt)}</pre><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="wa btn" href="https://wa.me/919141073918?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="cCopy">Copy enquiry</button></div>`;
+  return}
+ if(f.id==='comp'){e.preventDefault();if(!$('#mpop').hidden){pickMention($('#mpop button')?.dataset.mention);return}send(S.mode==='note'?'note':'me')}
+ if(f.id==='dlgForm'){e.preventDefault();
+  const v=i=>$(i).value.trim();
+  S.contacts.unshift({id:'c'+Date.now(),name:v('#fName'),phone:v('#fPhone'),tags:v('#fTags').split(',').map(s=>s.trim()).filter(Boolean),stage:'New',value:+v('#fValue')||0,owner:'You',msgs:[{f:'note',t:'Contact added manually',at:Date.now()}],unread:0,follow:'',notes:''});
+  $('#dlg').close();render();toast('Contact added')}
+ if(f.id==='bForm'){e.preventDefault();
+  const n=bTargets(),tp=S.templates.find(t=>t.id===$('#bTpl').value);if(!n.length){toast('Pick at least one tag');return}
+  n.forEach(c=>c.msgs.push({f:'me',t:fill(tp.text,c),at:Date.now()}));
+  S.broadcasts.push({id:'b'+Date.now(),name:$('#bName').value.trim()||tp.name,tag:bSel().join(', '),sent:n.length,at:Date.now()});
+  render();toast(`Broadcast sent to ${n.length} contacts (demo)`)}
+ if(f.id==='tForm'){e.preventDefault();
+  const name=$('#tName').value.trim(),text=$('#tText').value.trim();
+  if(S.editT){Object.assign(S.templates.find(t=>t.id===S.editT),{name,text});S.editT=null}else S.templates.push({id:'t'+Date.now(),name,text});
+  render();toast('Quick reply saved')}
+});
+document.addEventListener('input',e=>{
+ const t=e.target,c=get(S.active);
+ if(t.closest&&t.closest('#calc'))calc();
+ if(t.id==='q'||t.id==='cq'){S.search=t.value;const p=t.selectionStart;render();const n=$('#'+t.id);n.focus();n.setSelectionRange(p,p)}
+ if(c&&t.id==='val'){c.value=+t.value||0;save()}
+ if(c&&t.id==='fol'){c.follow=t.value;save()}
+ if(c&&t.id==='notes'){c.notes=t.value;save()}
+ if(t.closest&&t.closest('#bForm'))bUpdate();
+ if(t.id==='msg')mentionPop();
+});
+document.addEventListener('change',e=>{
+ const t=e.target,c=get(S.active);
+ if(t.id==='stage'){c.stage=t.value;render()}
+ if(t.id==='owner'){c.owner=t.value;c.msgs.push({f:'note',t:'Assigned to '+t.value,at:Date.now()});render()}
+ if(t.id==='tf'){S.tagFilter=t.value;render()}
+ if(t.dataset.mv){get(t.dataset.mv).stage=t.value;render()}
+ if(t.id==='fol'||t.id==='val')render();
+});
+let drag=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('.card');if(c){drag=c.dataset.id;e.dataTransfer.setData('text/plain',drag)}});
+document.addEventListener('dragover',e=>{const c=e.target.closest?.('.colm');if(c&&drag){e.preventDefault();document.querySelectorAll('.colm.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest?.('.colm');if(c&&drag){e.preventDefault();get(drag).stage=c.dataset.stage;drag=null;render()}});
+document.addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.colm.over').forEach(x=>x.classList.remove('over'))});
+
+/* ---------- interaction effects ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+$('#floaters').innerHTML=Array.from({length:14},(_,i)=>{const w=24+(i*37)%60;return `<span class="fl" style="left:${(i*71)%100}%;top:${(i*43)%100}%;width:${w}px;height:${w*.7}px;animation-delay:-${i*1.3}s;animation-duration:${10+i%6*2}s"></span>`}).join('');
+if(!still&&fine){
+ const cur=$('#cur'),ring=$('#ring');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,rx=x,ry=y;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;
+  ring.classList.toggle('big',!!e.target.closest('button,a,input,select,textarea,.card,.ci'));
+  const h=e.target.closest('.herob');
+  if(h){const r=h.getBoundingClientRect(),dx=(x-r.left)/r.width-.5,dy=(y-r.top)/r.height-.5;
+   const mk=h.querySelector('.mock');if(mk)mk.style.transform=`perspective(900px) rotateY(${dx*10}deg) rotateX(${-dy*8}deg)`;
+   $('#floaters').style.transform=`translate(${dx*-30}px,${dy*-30}px)`}
+  const sp=e.target.closest('.fc,.plan');if(sp){const r=sp.getBoundingClientRect();sp.style.setProperty('--x',(x-r.left)+'px');sp.style.setProperty('--y',(y-r.top)+'px')}
+  const mg=e.target.closest('button.pri');
+  document.querySelectorAll('button.pri').forEach(b=>{if(b!==mg)b.style.translate=''});
+  if(mg){const r=mg.getBoundingClientRect();mg.style.translate=`${(x-r.left-r.width/2)*.25}px ${(y-r.top-r.height/2)*.35}px`}
+ },{passive:true});
+ document.addEventListener('pointerleave',()=>{cur.style.opacity=ring.style.opacity=0});
+ document.addEventListener('pointerenter',()=>{cur.style.opacity=ring.style.opacity=1});
+ const loop=()=>{cx+=(x-cx)*.08;cy+=(y-cy)*.08;rx+=(x-rx)*.35;ry+=(y-ry)*.35;
+  cur.style.transform=`translate(${cx}px,${cy}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)};loop();
+ document.querySelector('.herob').addEventListener('pointerleave',()=>{const mk=$('.mock');if(mk)mk.style.transform='';$('#floaters').style.transform=''});
+}else{$('#cur').remove();$('#ring').remove()}
+if(!still)document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');
+ sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+
+if(location.hash==='#app'){try{history.replaceState(null,'','#home')}catch(e){}}
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cForm input,#cForm textarea,#cForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
