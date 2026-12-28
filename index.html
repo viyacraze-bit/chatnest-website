@@ -376,6 +376,7 @@ dialog[open]::backdrop{animation:fadeIn .3s ease}
 header.nav a.login{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;text-decoration:none;color:var(--bink);position:relative}
 header.nav a.login::after{content:"";position:absolute;left:6px;right:6px;bottom:8px;height:2px;border-radius:2px;background:var(--sky);transform:scaleX(0);transition:transform .25s}
 header.nav a.login:hover::after{transform:scaleX(1)}
+@media(max-width:520px){#site header.nav{gap:8px 10px}#site header.nav button.pri{padding:0 14px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
