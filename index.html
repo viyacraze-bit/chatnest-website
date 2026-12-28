@@ -255,12 +255,12 @@ header.nav{background:light-dark(#e6f7ecb8,#33413ab8);-webkit-backdrop-filter:bl
 .meta-b{background:light-dark(#ffffff73,#ffffff14);border-color:light-dark(#ffffffd9,#ffffff33);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #pricing{background:radial-gradient(600px 400px at 45% 30%,light-dark(#fde9cf,#424234),transparent 70%),radial-gradient(520px 380px at 85% 75%,light-dark(#d2f3e3,#36463f),transparent 70%),radial-gradient(520px 380px at 10% 85%,light-dark(#d6f2e0,#3a4740),transparent 70%),var(--soft)!important}
 .plan.best{background:linear-gradient(150deg,light-dark(#ffffffb8,#ffffff24),light-dark(#ffffff4d,#ffffff0a));border:1px solid light-dark(#ffffffe6,#ffffff40);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 24px 50px -20px #2e9e6a80,inset 0 1px 0 #ffffffe6;overflow:hidden}
-.plan.best::after{content:"";position:absolute;top:0;bottom:0;left:-120%;width:40%;background:linear-gradient(100deg,#ffffff00,#ffffffb3,#ffffff00);transform:skewX(-18deg);pointer-events:none;transition:left .8s ease}
-.plan.best:hover::after{left:130%}
+.plan::after{content:"";position:absolute;top:0;bottom:0;left:-120%;width:40%;background:linear-gradient(100deg,#ffffff00,#ffffffb3,#ffffff00);transform:skewX(-18deg);pointer-events:none;transition:left .8s ease}
+.plan:hover::after{left:130%}
 .plan.best .pop{z-index:1;top:16px;left:auto;right:16px}
-.plan{overflow:visible}
+.plan{overflow:hidden}
 #calc{background:linear-gradient(150deg,light-dark(#ffffffc7,#ffffff1c),light-dark(#ffffff66,#ffffff0a));border:1px solid light-dark(#ffffffe6,#ffffff33);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 20px 44px -22px #2e9e6a66,inset 0 1px 0 #ffffffe6}
-@media(prefers-reduced-motion:reduce){.plan.best::after{display:none}}
+@media(prefers-reduced-motion:reduce){.plan::after{display:none}}
 
 /* nav alignment */
 #site header.nav{padding:12px max(5vw,16px,calc((100% - 1240px)/2));min-height:68px;gap:12px 28px;flex-wrap:wrap}
@@ -328,6 +328,7 @@ details{padding:20px 0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media(max-width:1060px){html{scroll-padding-top:136px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.plan:not(.best)::after{background:linear-gradient(100deg,#ffffff00,light-dark(#bfeccfb3,#ffffff40),#ffffff00)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
