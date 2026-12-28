@@ -1,13 +1,13 @@
 # ChatNest website
 
-Marketing website for ChatNest, a WhatsApp CRM by Via IT Services. It is a single static page with a built-in demo of the CRM.
+Marketing website for ChatNest, a WhatsApp CRM by VIYA IT Services. It is a single static page with a built-in demo of the CRM.
 
 Live address: https://chatnest.viyacraze.in
 
 ## Files
 
 - `index.html`: the whole website (styles, scripts and demo data inline)
-- `logo.svg`: full logo with the "by Via IT Services" tagline
+- `logo.svg`: full logo with the "by VIYA IT Services" tagline
 - `logo-mark.svg`: logo mark, also used as the browser tab icon
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 - `CNAME`: the custom domain, `chatnest.viyacraze.in`, for GitHub Pages
