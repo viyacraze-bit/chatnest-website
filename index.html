@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -516,6 +516,21 @@ body.inapp .sprog{display:none}
 .ohints span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--neon);margin-right:8px;box-shadow:0 0 10px var(--glow)}
 @media(max-width:860px){.orbit{grid-template-columns:minmax(0,1fr)}.orbit3d{height:420px}}
 html.no3d #hero3d,html.no3d #orbit{display:none}
+
+/* ================= pricing 3D ================= */
+#pricing{position:relative;overflow:hidden}
+#price3d{position:absolute;left:0;right:0;top:0;width:100%;height:min(1100px,100%);z-index:0;pointer-events:none;display:block}
+#pricing > .wrap{position:relative;z-index:1}
+#bill3d{display:block;width:100%;height:230px;margin-top:18px;border-radius:16px;cursor:grab;touch-action:pan-y;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--neon) 18%,transparent),transparent 70%)}
+/* plans swing in from 3D space, then keep the cursor tilt */
+.plans{perspective:1200px}
+html.fx .plan.rv:not(.in){opacity:0;transform:perspective(900px) rotateY(-38deg) rotateX(14deg) translateZ(-140px) translateY(50px)}
+html.fx .plan.rv.in{transition:opacity .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0ms),box-shadow .25s}
+html.fx .fc.rv.in,html.fx .plan.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+.plan.best{animation:bestfloat 5s ease-in-out infinite}
+@keyframes bestfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.plan.best{animation:none}}
+html.no3d #price3d,html.no3d #bill3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -609,6 +624,7 @@ html.no3d #hero3d,html.no3d #orbit{display:none}
 </section>
 
 <section class="band" id="pricing" style="background:var(--soft)">
+ <canvas id="price3d" aria-hidden="true"></canvas>
  <div class="wrap">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
    <div><h2>Simple pricing per workspace</h2>
@@ -640,6 +656,7 @@ html.no3d #hero3d,html.no3d #orbit{display:none}
     <label for="kBc">Broadcast messages per month</label><input id="kBc" type="number" min="0" step="100" value="500"><input class="rng" id="kBcR" type="range" min="0" max="20000" step="100" aria-label="Slider" tabindex="-1">
     <label for="kRate">Meta’s rate per message (₹)</label><input id="kRate" type="number" min="0" step="0.01" value="0.80"><input class="rng" id="kRateR" type="range" min="0" max="3" step="0.01" aria-label="Slider" tabindex="-1">
     <p class="mute small" style="margin:6px 0 0">Example rate only. Use the current rate from Meta for your country.</p>
+    <canvas id="bill3d" role="img" aria-label="3D stack of your estimated monthly bill. Drag to turn it."></canvas>
     <div id="kOut" style="margin-top:16px"></div>
    </form>
   </div>
@@ -821,6 +838,7 @@ drawPlans();
 function calc(){
  const n=i=>Math.max(0,+$(i).value||0),plan=n('#kPlan'),r=n('#kRate'),ex=Math.max(0,n('#kMsg')-1000),xm=ex*r,bc=n('#kBc')*r,inc=plan===999?2:10,xu=Math.max(0,Math.round(n('#kUsers'))-inc),uc=xu*699,tot=plan+uc+xm+bc;
  const rows=[['ChatNest plan',plan,'#5fc795'],[`Extra team members (${xu} × ₹699)`,uc,'#ffc59e'],[`Extra messages (${ex.toLocaleString('en-IN')} over 1,000)`,xm,'#7fd9b0'],['Broadcast messages',bc,'var(--pink)']];
+ window.__bill=rows.map(r=>[r[0],r[1],r[2]]);window.dispatchEvent(new CustomEvent('bill',{detail:window.__bill}));
  const f=v=>'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:0});
  $('#kOut').innerHTML=rows.map(([l,v,c])=>`<div class="kr"><span>${l}</span><b>${f(v)}</b><i style="width:${tot?v/tot*100:0}%;background:${c}"></i></div>`).join('')+`<div class="kt"><span>Estimated total</span><b>${f(calc.prev??tot)} / month</b></div>`;
  if(window.fxCount)fxCount($('#kOut .kt b'),calc.prev??tot,tot,v=>f(v)+' / month');calc.prev=tot;
