@@ -657,9 +657,9 @@ const feats=[
  ['Quick replies','Save answers you type every day, like prices, delivery times and payment details, and insert them in one tap.','<path d="M22 4 8 22h11l-2 14 14-18H20z"/>'],
  ['Works on any device','Runs in the browser on a laptop, tablet or phone, so your team can reply to customers from the shop floor or on the move.','<rect x="6" y="8" width="22" height="16" rx="2"/><path d="M12 30h10"/><rect x="26" y="14" width="10" height="18" rx="2"/>'],
  ['Follow-up reminders','Set a reminder on any chat, with an alert right on your phone. Due follow-ups rise to the top of the inbox so leads never go cold.','<circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 4"/>'],
- ['Chatbot and automation','Chatbot flows reply instantly, day and night, with a welcome menu, and hand each chat to the right team, such as Sales or Service.','<rect x="9" y="12" width="22" height="18" rx="5"/><path d="M20 6v6M15 21h.01M25 21h.01M16 26h8"/>'],
- ['Live dashboard','See at a glance which customers are waiting, how fast your team replies, and every deal you win.','<path d="M6 32h28"/><path d="M10 28V18M17 28V10M24 28V15M31 28V7"/>'],
- ['Safe and secure','Role-based access controls who sees what, and nightly backups go to your own Google Drive. Built on the official WhatsApp Cloud API.','<path d="M20 4l13 5v9c0 8-6 14-13 18C13 32 7 26 7 18V9z"/><path d="M14 19l4 4 8-8"/>'],
+ ['Chatbot and automation','Chatbot flows reply instantly, day and night, with a welcome menu, and hand each chat to the right team, such as Sales or Service. On Growth and above.','<rect x="9" y="12" width="22" height="18" rx="5"/><path d="M20 6v6M15 21h.01M25 21h.01M16 26h8"/>'],
+ ['Live dashboard','See at a glance which customers are waiting, how fast your team replies, and every deal you win. On Growth and above.','<path d="M6 32h28"/><path d="M10 28V18M17 28V10M24 28V15M31 28V7"/>'],
+ ['Safe and secure','Role-based access controls who sees what, and nightly backups go to your own Google Drive on Growth and above. Built on the official WhatsApp Cloud API.','<path d="M20 4l13 5v9c0 8-6 14-13 18C13 32 7 26 7 18V9z"/><path d="M14 19l4 4 8-8"/>'],
  ['7-day free trial','Try ChatNest with your own team before you pay. Sign up at crm.viyacraze.in.','<rect x="7" y="9" width="26" height="24" rx="3"/><path d="M7 16h26M14 5v7M26 5v7M15 25l3 3 7-7"/>']
 ];
 $('#featList').innerHTML=feats.map(([t,d,p])=>`<div class="fc">${icon(p)}<h3>${t}</h3><p class="mute">${d}</p></div>`).join('');
@@ -671,15 +671,15 @@ const groups=[
  ['Sales pipeline',['Five stages: New, Contacted, Negotiation, Won, Lost','Drag and drop deals between stages','Deal value on every contact','Totals per stage, open value and win rate','Follow-up date and notes per customer']],
  ['Contacts',['Contact list with tags','Filter by tag and search by name or number','Add and delete contacts','Open any contact’s chat in one click','Custom fields on request']],
  ['Broadcasts and replies',['Send a template to contacts by tag','Customer’s first name filled in with {name}','Live preview before sending','Broadcast history','Quick replies you can add, edit and delete']],
- ['Chatbot and automation',['Chatbot flows that reply instantly, day and night','Welcome menu for new customers','Hands each chat to the right team, such as Sales or Service']],
- ['Dashboard and reminders',['Live dashboard: who is waiting, first reply time and deals won','Reminders on any chat','Follow-up alerts on your phone']],
- ['Safe and secure',['Role-based access','Nightly backups to your own Google Drive','Official WhatsApp Cloud API']],
+ ['Chatbot and automation (Growth and above)',['Chatbot flows that reply instantly, day and night','Welcome menu for new customers','Hands each chat to the right team, such as Sales or Service']],
+ ['Dashboard and reminders',['Live dashboard: who is waiting, first reply time and deals won (Growth and above)','Reminders on any chat','Follow-up alerts on your phone']],
+ ['Safe and secure',['Role-based access','Nightly backups to your own Google Drive (Growth and above)','Official WhatsApp Cloud API']],
  ['Works everywhere',['Runs in any browser, no install','7-day free trial at crm.viyacraze.in','Laptop, tablet and phone layouts','Light and dark mode','Your branding and custom setup on the Custom plan']]
 ];
 $('#allList').innerHTML=groups.map(([g,l])=>`<div><h3>${g}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 const plans=[
  {n:'Starter',p:999,s:'For a solo seller',l:['1 WhatsApp number','2 team members included','1,000 contacts','Shared inbox and quick replies','Contacts and tags']},
- {n:'Growth',p:2999,s:'For small teams',b:1,l:['1 WhatsApp number','10 team members included','Unlimited contacts','Private notes and @mentions','Sales pipeline and broadcasts','Follow-up reminders']},
+ {n:'Growth',p:2999,s:'For small teams',b:1,l:['1 WhatsApp number','10 team members included','Unlimited contacts','Private notes and @mentions','Sales pipeline and broadcasts','Follow-up reminders','Chatbot and automation','Live dashboard','Nightly Google Drive backups']},
  {n:'Business',p:7999,s:'For larger teams',l:['Up to 2 WhatsApp numbers, more with Meta approval','Super admin to manage every number','All numbers in one shared inbox','10 team members included','Everything in Growth','Roles and permissions','API and webhooks','Priority support']},
  {n:'Custom',s:'Built around your business',l:['Super admin for all your numbers','Custom contact fields and pipeline stages','Your logo and colours','Integrations with your tools','Data import and team training','Dedicated support']}
 ];
@@ -696,7 +696,7 @@ function calc(){
  $('#kOut').innerHTML=rows.map(([l,v,c])=>`<div class="kr"><span>${l}</span><b>${f(v)}</b><i style="width:${tot?v/tot*100:0}%;background:${c}"></i></div>`).join('')+`<div class="kt"><span>Estimated total</span><b>${f(tot)} / month</b></div>`;
 }
 calc();
-const cmpRows=[['WhatsApp numbers','1','1','Up to 2*','As Meta allows*'],['Super admin across numbers',0,0,1,1],['Team members included','2','10','10','As agreed'],['Each extra team member','₹699 / month','₹699 / month','₹699 / month','As agreed'],['Contacts','1,000','Unlimited','Unlimited','Unlimited'],['Messages included each month','1,000','1,000','1,000','1,000'],['Shared inbox and quick replies',1,1,1,1],['Contacts, tags and search',1,1,1,1],['Private notes and @mentions',0,1,1,1],['Sales pipeline',0,1,1,1],['Broadcasts',0,1,1,1],['Follow-up reminders',0,1,1,1],['Roles and permissions',0,0,1,1],['API and webhooks',0,0,1,1],['Custom fields and stages',0,0,0,1],['Your branding',0,0,0,1],['Onboarding and training',0,0,0,1]];
+const cmpRows=[['WhatsApp numbers','1','1','Up to 2*','As Meta allows*'],['Super admin across numbers',0,0,1,1],['Team members included','2','10','10','As agreed'],['Each extra team member','₹699 / month','₹699 / month','₹699 / month','As agreed'],['Contacts','1,000','Unlimited','Unlimited','Unlimited'],['Messages included each month','1,000','1,000','1,000','1,000'],['Shared inbox and quick replies',1,1,1,1],['Contacts, tags and search',1,1,1,1],['Private notes and @mentions',0,1,1,1],['Sales pipeline',0,1,1,1],['Broadcasts',0,1,1,1],['Follow-up reminders',0,1,1,1],['Chatbot and automation',0,1,1,1],['Live dashboard',0,1,1,1],['Nightly Google Drive backups',0,1,1,1],['Roles and permissions',0,0,1,1],['API and webhooks',0,0,1,1],['Custom fields and stages',0,0,0,1],['Your branding',0,0,0,1],['Onboarding and training',0,0,0,1]];
 $('#cmp').innerHTML=`<thead><tr><th class="name">Feature</th>${plans.map(x=>`<th>${x.n}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([f,...v])=>`<tr><td class="name">${f}</td>${v.map(x=>`<td>${x===1?'<span class="yes">✓</span>':x===0?'<span class="mute">–</span>':x}</td>`).join('')}</tr>`).join('')}</tbody>`;
 const faqs=[
  ['Do I need the WhatsApp Business API?','Yes. A shared multi-agent inbox needs the official WhatsApp Business Platform (Cloud API). ChatNest walks you through connecting a number.'],
@@ -706,8 +706,8 @@ const faqs=[
  ['How many team members can I add?','Starter includes 2 users, and Growth and Business include 10. Each extra user costs ₹699 a month, added to your monthly bill.'],
  ['What happens after 1,000 messages?','Your plan includes up to 1,000 messages a month. After that, Meta charges for each extra message, and we add it to your monthly bill. Use the estimator in the pricing section to see a typical total.'],
  ['Is there a free trial?','Yes. You can try ChatNest free for 7 days. Sign up at crm.viyacraze.in.'],
- ['Can ChatNest reply to customers automatically?','Yes. Chatbot flows reply instantly, day and night, with a welcome menu, and hand each chat to the right team, such as Sales or Service.'],
- ['Is my data safe?','Access is role-based, so each person sees only what they should, and your data is backed up every night to your own Google Drive. Messages go through the official WhatsApp Cloud API.'],
+ ['Can ChatNest reply to customers automatically?','Yes, on the Growth plan and above. Chatbot flows reply instantly, day and night, with a welcome menu, and hand each chat to the right team, such as Sales or Service.'],
+ ['Is my data safe?','Access is role-based, so each person sees only what they should, and on Growth and above your data is backed up every night to your own Google Drive. Messages go through the official WhatsApp Cloud API.'],
  ['Can ChatNest be customised for my business?','Yes. On the Custom plan we add your own contact fields and pipeline stages, your logo and colours, and connect the tools you already use. Tell us what you need in the contact form.'],
  ['Is this demo connected to WhatsApp?','No. The demo uses sample data saved only in your browser. Nothing is sent to real numbers.']
 ];
