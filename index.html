@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -460,6 +460,51 @@ aside.side{background:light-dark(rgba(230,247,237,.85),rgba(11,21,26,.9))}
 aside.side button.on{box-shadow:inset 3px 0 0 var(--neon)}
 @media(prefers-reduced-motion:reduce){body::after,.gridfloor,.fc::before,.box::before,.vid::before,.plan::before,#site header.nav::after{animation:none}}
 header.nav button.pri,#app header.nav button.pri{color:var(--pinkInk)}
+
+/* ================= interactive layer styles ================= */
+.livebadge{margin-left:auto;font-style:normal;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.livebadge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 0 var(--neon);animation:livepulse 1.8s infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--neon) 70%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.mock.live .mcol{display:flex;flex-direction:column;min-height:0}
+#lvList{gap:2px}
+#lvList .mrow{width:100%;border:0;text-align:left;background:transparent;min-height:0;padding:7px;font:inherit;font-size:13px;color:inherit;cursor:pointer;display:flex;gap:8px;align-items:center;border-radius:8px}
+#lvList .mrow.on{background:light-dark(#e2f8ea,#14302a)}
+#lvList .mrow:hover{background:light-dark(#eef9f2,#173a30)}
+.lvhead{display:flex;flex-direction:column}.lvsub{color:var(--mute)}
+.lvmsgs{flex:1;overflow:auto;margin-top:8px;max-height:230px;scroll-behavior:smooth}
+.lvform{display:flex;gap:6px;margin-top:8px}
+.lvform input{flex:1;min-height:34px;font-size:13px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:light-dark(#fff,#0b151a);color:var(--ink)}
+.lvform button{min-height:34px;width:38px;padding:0;border-radius:10px;background:var(--neon);border-color:var(--neon);color:#06231a;font-size:14px}
+.lvdeal{font-size:24px;font-weight:300}
+.bub.bin{animation:bubIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes bubIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.mock .bub{animation:none}.mock .bub.bin{animation:bubIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+/* scroll reveal */
+html.fx .rv{opacity:0;transform:translateY(34px) scale(.97);filter:none}
+html.fx .rv.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+/* 3D tilt (keeps the lift on hover) */
+.fc,.plan{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s ease-out,box-shadow .25s}
+.fc:hover,.plan:hover{--ty:-6px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+html.fx .fc.rv.in,html.fx .plan.rv.in{transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .25s ease-out,box-shadow .25s}
+/* interactive stepper */
+#stepList > div{position:relative;cursor:pointer;border-top-color:var(--line)!important;opacity:.6;transition:opacity .4s,transform .3s}
+#stepList > div::before{content:"";position:absolute;left:0;top:-4px;height:4px;width:0;background:linear-gradient(90deg,var(--neon),var(--neon2));border-radius:4px}
+#stepList > div.done{opacity:.85}#stepList > div.done::before{width:calc(100% - 12px)}
+#stepList > div.act{opacity:1;transform:translateY(-4px)}
+#stepList > div.act::before{animation:stepfill 2.8s linear forwards}
+#stepList > div.act b{color:var(--neon);text-shadow:0 0 18px var(--glow)}
+@keyframes stepfill{to{width:calc(100% - 12px)}}
+#stepList > div:focus-visible{outline:2px solid var(--neon);outline-offset:4px}
+/* sliders */
+input.rng{-webkit-appearance:none;appearance:none;width:100%;min-height:0;height:6px;padding:0;margin:10px 0 2px;border:0;border-radius:6px;background:linear-gradient(90deg,var(--neon),var(--neon2));opacity:.85}
+input.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--neon);box-shadow:0 0 14px var(--glow);cursor:grab}
+input.rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--neon);cursor:grab}
+/* scroll progress */
+.sprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 0 10px var(--glow);pointer-events:none}
+body.inapp .sprog{display:none}
+@media(prefers-reduced-motion:reduce){html.fx .rv{opacity:1;transform:none}.livebadge::before,#stepList > div.act::before{animation:none}}
+.lvprev{display:flex;flex-direction:column;min-width:0;overflow:hidden}.lvprev small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lvInfo .tag{align-self:flex-start}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -487,31 +532,16 @@ header.nav button.pri,#app header.nav button.pri{color:var(--pinkInk)}
    <div class="stk s1" aria-hidden="true"><span class="sd" style="background:#d2f3e3">₹</span><span><b>Payment received</b><br>₹2,400 from Arun R.</span></div>
    <div class="stk s2" aria-hidden="true"><span class="sd" style="background:#d6f2e0">@</span><span><b>Kavin mentioned you</b><br>in Priya K.</span></div>
    <div class="stk s3" aria-hidden="true"><span class="sd" style="background:#fdebc9">+</span><span><b>New lead</b><br>Sneha V. from Instagram</span></div>
-   <div class="mock" aria-label="Preview of the ChatNest inbox">
-   <div class="bar"><span></span><span></span><span></span></div>
+   <div class="mock live" aria-label="Interactive preview of the ChatNest inbox">
+   <div class="bar"><span></span><span></span><span></span><em class="livebadge">Live preview · tap a chat or type a reply</em></div>
    <div class="mgrid">
-    <div class="mcol">
-     <div class="mrow on"><span class="av" style="background:#ffd1df">PK</span><div><b>Priya K.</b><br>Is the blue size M back?</div></div>
-     <div class="mrow"><span class="av" style="background:#cdeaff">AR</span><div><b>Arun R.</b><br>Sent the payment ✓</div></div>
-     <div class="mrow"><span class="av" style="background:#d9f0e4">MS</span><div><b>Meena S.</b><br>Can you deliver Friday?</div></div>
-     <div class="mrow"><span class="av" style="background:#fde8c8">JD</span><div><b>John D.</b><br>Need bulk quote for 40</div></div>
+    <div class="mcol" id="lvList"></div>
+    <div class="mcol lvconv">
+     <div class="lvhead"><b id="lvName"></b><span id="lvSub" class="lvsub"></span></div>
+     <div class="lvmsgs" id="lvMsgs" aria-live="polite"></div>
+     <form class="lvform" id="lvForm"><input id="lvInput" placeholder="Type a reply…" autocomplete="off" aria-label="Type a reply in the preview"><button type="submit" aria-label="Send">➤</button></form>
     </div>
-    <div class="mcol" style="display:flex;flex-direction:column">
-     <b>Priya K.</b><span style="color:var(--mute)">Assigned to Kavin · Lead</span>
-     <div style="flex:1;margin-top:8px">
-      <div class="bub">Hi! Is the blue kurta in size M back in stock?</div>
-      <div class="bub me">Yes, it came in today. Shall I reserve one for you?</div>
-      <div class="bub">Please do, and send the payment link 🙏</div>
-      <div class="bub me">Done! Link sent. Delivery in 2 days.</div>
-      <div class="bub typing"><i></i><i></i><i></i></div>
-     </div>
-     <div style="border:1px solid #d3ecdc;border-radius:10px;padding:8px;color:#4a6b5f">Type a reply…</div>
-    </div>
-    <div class="mcol">
-     <b>Contact</b><br>+91 98400 55501<br><span class="tag hot">Hot lead</span><span class="tag">Repeat</span>
-     <p style="margin:12px 0 4px"><b>Deal</b></p><span style="font-size:24px;font-weight:300">₹2,400</span><br>Stage: Negotiation
-     <p style="margin:12px 0 4px"><b>Follow-up</b></p>Tomorrow, 11:00
-    </div>
+    <div class="mcol" id="lvInfo"></div>
    </div>
   </div>
   </div>
@@ -582,10 +612,10 @@ header.nav button.pri,#app header.nav button.pri{color:var(--pinkInk)}
    <form class="box" id="calc">
     <h3>Estimate your monthly bill</h3>
     <label for="kPlan">Plan</label><select id="kPlan"><option value="999">Starter, ₹999</option><option value="2999" selected>Growth, ₹2,999</option><option value="7999">Business, ₹7,999</option></select>
-    <label for="kUsers">Team members</label><input id="kUsers" type="number" min="1" step="1" value="12">
-    <label for="kMsg">Messages per month, not counting broadcasts</label><input id="kMsg" type="number" min="0" step="100" value="1500">
-    <label for="kBc">Broadcast messages per month</label><input id="kBc" type="number" min="0" step="100" value="500">
-    <label for="kRate">Meta’s rate per message (₹)</label><input id="kRate" type="number" min="0" step="0.01" value="0.80">
+    <label for="kUsers">Team members</label><input id="kUsers" type="number" min="1" step="1" value="12"><input class="rng" id="kUsersR" type="range" min="1" max="60" step="1" aria-label="Slider" tabindex="-1">
+    <label for="kMsg">Messages per month, not counting broadcasts</label><input id="kMsg" type="number" min="0" step="100" value="1500"><input class="rng" id="kMsgR" type="range" min="0" max="20000" step="100" aria-label="Slider" tabindex="-1">
+    <label for="kBc">Broadcast messages per month</label><input id="kBc" type="number" min="0" step="100" value="500"><input class="rng" id="kBcR" type="range" min="0" max="20000" step="100" aria-label="Slider" tabindex="-1">
+    <label for="kRate">Meta’s rate per message (₹)</label><input id="kRate" type="number" min="0" step="0.01" value="0.80"><input class="rng" id="kRateR" type="range" min="0" max="3" step="0.01" aria-label="Slider" tabindex="-1">
     <p class="mute small" style="margin:6px 0 0">Example rate only. Use the current rate from Meta for your country.</p>
     <div id="kOut" style="margin-top:16px"></div>
    </form>
@@ -769,9 +799,10 @@ function calc(){
  const n=i=>Math.max(0,+$(i).value||0),plan=n('#kPlan'),r=n('#kRate'),ex=Math.max(0,n('#kMsg')-1000),xm=ex*r,bc=n('#kBc')*r,inc=plan===999?2:10,xu=Math.max(0,Math.round(n('#kUsers'))-inc),uc=xu*699,tot=plan+uc+xm+bc;
  const rows=[['ChatNest plan',plan,'#5fc795'],[`Extra team members (${xu} × ₹699)`,uc,'#ffc59e'],[`Extra messages (${ex.toLocaleString('en-IN')} over 1,000)`,xm,'#7fd9b0'],['Broadcast messages',bc,'var(--pink)']];
  const f=v=>'₹'+v.toLocaleString('en-IN',{maximumFractionDigits:0});
- $('#kOut').innerHTML=rows.map(([l,v,c])=>`<div class="kr"><span>${l}</span><b>${f(v)}</b><i style="width:${tot?v/tot*100:0}%;background:${c}"></i></div>`).join('')+`<div class="kt"><span>Estimated total</span><b>${f(tot)} / month</b></div>`;
+ $('#kOut').innerHTML=rows.map(([l,v,c])=>`<div class="kr"><span>${l}</span><b>${f(v)}</b><i style="width:${tot?v/tot*100:0}%;background:${c}"></i></div>`).join('')+`<div class="kt"><span>Estimated total</span><b>${f(calc.prev??tot)} / month</b></div>`;
+ if(window.fxCount)fxCount($('#kOut .kt b'),calc.prev??tot,tot,v=>f(v)+' / month');calc.prev=tot;
 }
-calc();
+calc();window.calc=calc;
 const cmpRows=[['WhatsApp numbers','1','1','Up to 2*','As Meta allows*'],['Super admin across numbers',0,0,1,1],['Team members included','2','10','10','As agreed'],['Each extra team member','₹699 / month','₹699 / month','₹699 / month','As agreed'],['Contacts','1,000','Unlimited','Unlimited','Unlimited'],['Messages included each month','1,000','1,000','1,000','1,000'],['Shared inbox and quick replies',1,1,1,1],['Contacts, tags and search',1,1,1,1],['Private notes and @mentions',0,1,1,1],['Sales pipeline',0,1,1,1],['Broadcasts',0,1,1,1],['Follow-up reminders',0,1,1,1],['Chatbot and automation',0,1,1,1],['Live dashboard',0,1,1,1],['Nightly Google Drive backups',0,1,1,1],['Roles and permissions',0,0,1,1],['API and webhooks',0,0,1,1],['Custom fields and stages',0,0,0,1],['Your branding',0,0,0,1],['Onboarding and training',0,0,0,1]];
 $('#cmp').innerHTML=`<thead><tr><th class="name">Feature</th>${plans.map(x=>`<th>${x.n}</th>`).join('')}</tr></thead><tbody>${cmpRows.map(([f,...v])=>`<tr><td class="name">${f}</td>${v.map(x=>`<td>${x===1?'<span class="yes">✓</span>':x===0?'<span class="mute">–</span>':x}</td>`).join('')}</tr>`).join('')}</tbody>`;
 const faqs=[
@@ -1145,6 +1176,103 @@ if(!still)document.addEventListener('pointerdown',e=>{const b=e.target.closest('
 
 if(location.hash==='#app'){try{history.replaceState(null,'','#home')}catch(e){}}
 route();
+}
+</script>
+<script>
+/* ================= interactive layer ================= */
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* --- animated number --- */
+window.fxCount=(el,from,to,fmt,dur=700)=>{
+  if(!el)return; if(calm||from===to){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+};
+if(window.calc){window.calc.prev=undefined;window.calc()}
+
+/* --- live inbox in the hero --- */
+const CH=[
+ {n:'Priya K.',i:'PK',c:'#ffd1df',sub:'Assigned to Kavin · Lead',tags:[['Hot lead',1],['Repeat',0]],deal:'₹2,400',stage:'Negotiation',fu:'Tomorrow, 11:00',
+  m:[['t','Hi! Is the blue kurta in size M back in stock?'],['m','Yes, it came in today. Shall I reserve one for you?'],['t','Please do, and send the payment link 🙏'],['m','Done! Link sent. Delivery in 2 days.']],r:['Thank you! Paid just now.','Perfect, see you soon!']},
+ {n:'Arun R.',i:'AR',c:'#cdeaff',sub:'Assigned to Divya · Customer',tags:[['Customer',0]],deal:'₹5,600',stage:'Won',fu:'None',
+  m:[['m','Your total is ₹5,600. Payment link sent.'],['t','Sent the payment ✓'],['m','Received, thank you! Dispatching today.']],r:['Great, thanks a lot!']},
+ {n:'Meena S.',i:'MS',c:'#d9f0e4',sub:'Assigned to Kavin · Lead',tags:[['Lead',0]],deal:'₹1,800',stage:'Contacted',fu:'Today, 17:00',
+  m:[['t','Can you deliver to Anna Nagar by Friday?'],['m','Yes, Friday works. Shall I confirm the order?']],r:['Yes please, confirm it.']},
+ {n:'John D.',i:'JD',c:'#fde8c8',sub:'Assigned to You · Wholesale',tags:[['Hot lead',1],['Wholesale',0]],deal:'₹36,000',stage:'New',fu:'Today, 18:30',
+  m:[['t','Hello, I need a bulk quote for 40 cotton shirts.'],['t','Mixed sizes, white and navy.']],r:['Can you share the quote today?']}
+];
+let cur=0,timer=null,userActive=false,token=0;
+const list=$('#lvList'),msgs=$('#lvMsgs'),info=$('#lvInfo');
+function drawList(){list.innerHTML=CH.map((c,i)=>`<button type="button" class="mrow${i===cur?' on':''}" data-chat="${i}"><span class="av" style="background:${c.c}">${c.i}</span><span class="lvprev"><b>${esc(c.n)}</b><small>${esc(c.m[c.m.length-1][1])}</small></span></button>`).join('')}
+function drawInfo(c){info.innerHTML=`<b>Contact</b><br>${esc(c.n)}<br>${c.tags.map(([t,h])=>`<span class="tag${h?' hot':''}">${esc(t)}</span>`).join('')}<p style="margin:12px 0 4px"><b>Deal</b></p><span class="lvdeal">${c.deal}</span><br>Stage: ${esc(c.stage)}<p style="margin:12px 0 4px"><b>Follow-up</b></p>${esc(c.fu)}`}
+const bubble=(who,text)=>{const d=document.createElement('div');d.className='bub'+(who==='m'?' me':'')+' bin';d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const typing=()=>{const d=document.createElement('div');d.className='bub typing bin';d.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,60):ms));
+async function play(i,animate=true){
+  const my=++token;cur=i;const c=CH[i];drawList();drawInfo(c);$('#lvName').textContent=c.n;$('#lvSub').textContent=c.sub;msgs.innerHTML='';
+  for(const [w,t] of [...c.m]){if(my!==token)return;if(animate){if(w==='t'){const ty=typing();await wait(700);ty.remove()}else await wait(350)}if(my!==token)return;bubble(w,t);if(animate)await wait(500)}
+}
+async function cycle(){if(userActive)return;await play(cur,true);if(userActive)return;timer=setTimeout(()=>{cur=(cur+1)%CH.length;cycle()},2600)}
+const stopAuto=()=>{userActive=true;clearTimeout(timer)};
+list.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(!b)return;stopAuto();play(+b.dataset.chat,true)});
+$('#lvForm').addEventListener('submit',async e=>{e.preventDefault();stopAuto();const inp=$('#lvInput'),t=inp.value.trim();if(!t)return;inp.value='';
+  const my=++token;msgs.innerHTML='';CH[cur].m.forEach(([w,x])=>{const d=bubble(w,x);d.classList.remove('bin')});
+  bubble('m',t);const c=CH[cur];c.m.push(['m',t]);drawList();await wait(600);if(my!==token)return;const ty=typing();await wait(1100);ty.remove();if(my!==token)return;
+  const r=c.r[(c.m.length)%c.r.length];bubble('t',r);c.m.push(['t',r]);drawList()});
+$('#lvInput').addEventListener('focus',stopAuto);
+play(0,false).then(()=>{timer=setTimeout(()=>{cur=1;cycle()},3500)});
+
+/* --- scroll reveal with stagger --- */
+const revealSel=['.band h2','.band .wrap > p.mute','.fc','.plan','#stepList > div','.allf > div','details.faq','.vid','.paysteps li','#calc','.ctile','#cForm','.cmp tr','.foot > div'];
+const items=$$(revealSel.join(','));
+if(!calm&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('fx');
+  const parentIdx=new Map();
+  items.forEach(el=>{const p=el.parentElement;const k=parentIdx.get(p)||0;parentIdx.set(p,k+1);el.style.setProperty('--d',Math.min(k,8)*70+'ms');el.classList.add('rv')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.band h2'))scramble(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+  items.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*0.95)el.classList.add('in');else io.observe(el)});
+}
+
+/* --- futuristic text decode on section headings --- */
+const GL='▖▘▝▗▚▞█▓▒░<>/\\=+*#01';
+function scramble(el){
+  if(calm||el.dataset.sc)return;el.dataset.sc=1;const final=el.textContent;let f=0;const total=18;
+  const tick=()=>{f++;const n=Math.floor(final.length*f/total);el.textContent=final.slice(0,n)+[...final.slice(n)].map(ch=>ch===' '?' ':GL[(Math.random()*GL.length)|0]).join('');if(f<total)requestAnimationFrame(()=>setTimeout(tick,28));else el.textContent=final};
+  tick();
+}
+
+/* --- count up prices when pricing appears --- */
+const pr=$('#planList');
+if(pr&&'IntersectionObserver' in window&&!calm){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();$$('#planList .price').forEach(el=>{const v=+el.textContent.replace(/[^\d]/g,'');if(v)fxCount(el,0,v,x=>'₹'+Math.round(x).toLocaleString('en-IN'),1200)})}},{threshold:.3});o.observe(pr)}
+
+/* --- how it works: auto-playing interactive stepper --- */
+const st=$$('#stepList > div');let si=0,stT=null;
+const setStep=i=>{si=i;st.forEach((d,k)=>{d.classList.toggle('act',k===i);d.classList.toggle('done',k<i)})};
+st.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.addEventListener('click',()=>{clearInterval(stT);setStep(i)});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearInterval(stT);setStep(i)}})});
+if(st.length){setStep(0);if(!calm)stT=setInterval(()=>setStep((si+1)%st.length),2800)}
+
+/* --- estimator sliders, kept in sync with the number boxes --- */
+['kUsers','kMsg','kBc','kRate'].forEach(k=>{const n=document.getElementById(k),r=document.getElementById(k+'R');if(!n||!r)return;r.value=n.value;
+  r.addEventListener('input',()=>{n.value=r.value;n.dispatchEvent(new Event('input',{bubbles:true}))});n.addEventListener('input',()=>{r.value=n.value})});
+
+/* --- 3D tilt on cards and the hero preview --- */
+if(fine&&!calm){
+  const tilt=(sel,max)=>$$(sel).forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--rx',(-y*max).toFixed(2)+'deg');el.style.setProperty('--ry',(x*max).toFixed(2)+'deg')});
+    el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
+  });
+  tilt('.fc',9);tilt('.plan',6);
+}
+
+/* --- scroll progress bar --- */
+const bar=document.createElement('div');bar.className='sprog';document.body.appendChild(bar);
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cForm input,#cForm textarea,#cForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
