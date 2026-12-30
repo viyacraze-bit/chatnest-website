@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -505,6 +505,17 @@ body.inapp .sprog{display:none}
 @media(prefers-reduced-motion:reduce){html.fx .rv{opacity:1;transform:none}.livebadge::before,#stepList > div.act::before{animation:none}}
 .lvprev{display:flex;flex-direction:column;min-width:0;overflow:hidden}.lvprev small{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lvInfo .tag{align-self:flex-start}
+
+/* ================= 3D layer ================= */
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.orbit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.orbit3d{position:relative;height:clamp(380px,46vw,600px);border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--neon) 16%,transparent),transparent 65%),var(--glass);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);box-shadow:0 30px 80px -34px var(--glow)}
+#orbit3d{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.ohints{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ohints span{font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid color-mix(in srgb,var(--neon) 40%,transparent);color:var(--mute);background:var(--glass)}
+.ohints span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--neon);margin-right:8px;box-shadow:0 0 10px var(--glow)}
+@media(max-width:860px){.orbit{grid-template-columns:minmax(0,1fr)}.orbit3d{height:420px}}
+html.no3d #hero3d,html.no3d #orbit{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -520,6 +531,7 @@ body.inapp .sprog{display:none}
 <section class="band dark herob">
  <div class="floaters" id="floaters" aria-hidden="true"></div>
  <div class="gridfloor" aria-hidden="true"></div>
+ <canvas id="hero3d" aria-hidden="true"></canvas>
  <div class="wrap hero">
   <div>
    <h1>Every WhatsApp customer chat, lead and follow-up in one shared inbox</h1>
@@ -574,6 +586,17 @@ body.inapp .sprog{display:none}
  <div class="wrap">
   <h2>Live in an afternoon</h2>
   <div class="steps" id="stepList"></div>
+ </div>
+</section>
+
+<section class="band" id="orbit">
+ <div class="wrap orbit">
+  <div>
+   <h2>Everything orbits one inbox</h2>
+   <p class="mute">Every ChatNest feature connects to the same shared WhatsApp inbox: notes, pipeline, chatbot, dashboard, broadcasts, reminders and backups. Nothing gets lost between teams.</p>
+   <div class="ohints"><span>Drag to spin it</span><span>Point at a feature</span></div>
+  </div>
+  <div class="orbit3d"><canvas id="orbit3d" role="img" aria-label="3D model of ChatNest features orbiting the shared inbox. Drag to rotate."></canvas></div>
  </div>
 </section>
 
@@ -1276,5 +1299,6 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cForm input,#cForm textarea,#cForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module" src="js/scene3d.js"></script>
 </body>
 </html>
