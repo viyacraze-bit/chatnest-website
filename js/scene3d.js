@@ -423,9 +423,89 @@ function featureWave(canvas) {
   });
 }
 
+/* ---------------- Contact: dotted globe, Bengaluru pin, paper plane ---------------- */
+function contact(canvas, form) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
+  camera.position.set(0, 0.6, 9.5); camera.lookAt(0, 0, 0);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const R = 2.4;
+  const globe = new THREE.Group(); scene.add(globe);
+  // dotted sphere (Fibonacci points)
+  const N = 1600, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963; pos[i * 3] = Math.cos(th) * r * R; pos[i * 3 + 1] = y * R; pos[i * 3 + 2] = Math.sin(th) * r * R; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  globe.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: dark ? neon : new THREE.Color(0x1a8f5a), size: dark ? 0.045 : 0.055, transparent: true, opacity: dark ? 0.85 : 0.9 })));
+  const core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 48, 32), new THREE.MeshPhysicalMaterial({ color: dark ? 0x0d1d1a : 0xcdeedb, roughness: 0.4, transparent: true, opacity: dark ? 0.85 : 0.6, clearcoat: 0.6 }));
+  globe.add(core);
+  const atm = new THREE.Mesh(new THREE.SphereGeometry(R * 1.12, 48, 32), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: neon } },
+    vertexShader: 'varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader: 'uniform vec3 c; varying vec3 vN; void main(){ float i=pow(0.75-dot(vN,vec3(0,0,1.0)),3.0); gl_FragColor=vec4(c,1.0)*i; }' }));
+  scene.add(atm);
+  const ll = (lat, lon, r = R) => { const p = THREE.MathUtils.degToRad(90 - lat), t = THREE.MathUtils.degToRad(lon + 180); return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); };
+  // Bengaluru pin with pulse rings
+  const blr = ll(12.97, 77.59);
+  const pin = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff7a59 }));
+  pin.position.copy(blr); globe.add(pin);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 8), new THREE.MeshBasicMaterial({ color: 0xff7a59 }));
+  beam.position.copy(ll(12.97, 77.59, R + 0.35)); beam.lookAt(0, 0, 0); beam.rotateX(Math.PI / 2); globe.add(beam);
+  const pulses = [0, 1, 2].map(k => { const m = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 40), new THREE.MeshBasicMaterial({ color: 0xff7a59, transparent: true, side: THREE.DoubleSide, depthWrite: false })); m.position.copy(ll(12.97, 77.59, R + 0.01)); m.lookAt(0, 0, 0); m.userData.k = k; globe.add(m); return m; });
+  // message arcs flying out of Bengaluru
+  const ends = [[25.2, 55.3], [1.35, 103.8], [51.5, -0.1], [40.7, -74], [-33.9, 151.2], [19.1, 72.9], [28.6, 77.2], [13.1, 80.3]];
+  const arcs = ends.map(([la, lo], i) => {
+    const b = ll(la, lo), mid = blr.clone().add(b).multiplyScalar(0.5); mid.setLength(R + 0.5 + blr.distanceTo(b) * 0.35);
+    const curve = new THREE.QuadraticBezierCurve3(blr, mid, b);
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(60)), new THREE.LineBasicMaterial({ color: i % 2 ? 0x62d6ff : neon, transparent: true, opacity: 0.6 }));
+    globe.add(line);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    globe.add(dot);
+    return { curve, dot, line, off: i / ends.length };
+  });
+  // paper plane: simple folded wings
+  const pg2 = new THREE.BufferGeometry();
+  pg2.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0.6, -0.42, 0.04, -0.35, 0, -0.06, -0.2, 0, 0, 0.6, 0, -0.06, -0.2, 0.42, 0.04, -0.35, 0, 0, 0.6, 0, -0.06, -0.2, 0, -0.2, -0.3]), 3));
+  pg2.computeVertexNormals();
+  const plane = new THREE.Mesh(pg2, new THREE.MeshPhysicalMaterial({ color: dark ? 0xffffff : 0x25c76a, side: THREE.DoubleSide, roughness: 0.4, clearcoat: 0.5, emissive: dark ? 0x5cf2a4 : 0x000000, emissiveIntensity: dark ? 0.15 : 0 }));
+  plane.scale.setScalar(0.9); scene.add(plane);
+  const trailN = 40, trail = new Float32Array(trailN * 3);
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(trail, 3));
+  const tr = new THREE.Line(tg, new THREE.LineBasicMaterial({ color: neon, transparent: true, opacity: 0.6 })); scene.add(tr);
+  let boost = 0, ang = 0;
+  form?.addEventListener('submit', () => { boost = 1; }, true);
+  const prev = new THREE.Vector3(), cur = new THREE.Vector3(), m = { x: 0, tx: 0 };
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width - 0.5; });
+  canvas.addEventListener('pointerleave', () => { m.tx = 0; });
+  // turn the globe so Bengaluru faces the viewer
+  const face = Math.atan2(blr.x, blr.z);
+  let last = 0;
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    const dt = Math.min(0.05, t - last); last = t;
+    m.x += (m.tx - m.x) * 0.06;
+    globe.rotation.y = -face + Math.sin(t * 0.25) * 0.5 + m.x * 1.2;
+    globe.rotation.x = 0.25;
+    pulses.forEach(p => { const k = ((t * 0.7 + p.userData.k / 3) % 1); p.scale.setScalar(1 + k * 4); p.material.opacity = 0.8 * (1 - k); });
+    arcs.forEach(a => { const k = ((t * 0.35 + a.off) % 1); a.dot.position.copy(a.curve.getPoint(k)); a.dot.visible = k < 0.98; });
+    boost *= 0.985;
+    ang += dt * (0.6 + boost * 4);
+    const rr = 3.4 + boost * 1.6, y = Math.sin(ang * 1.3) * 0.9 + boost * 0.6;
+    prev.copy(plane.position);
+    cur.set(Math.cos(ang) * rr, y, Math.sin(ang) * rr * 0.8);
+    plane.position.copy(cur);
+    plane.lookAt(cur.clone().add(cur.clone().sub(prev).normalize()));
+    plane.rotateZ(-0.4);
+    for (let i = trailN - 1; i > 0; i--) { trail[i * 3] = trail[(i - 1) * 3]; trail[i * 3 + 1] = trail[(i - 1) * 3 + 1]; trail[i * 3 + 2] = trail[(i - 1) * 3 + 2]; }
+    trail[0] = cur.x; trail[1] = cur.y; trail[2] = cur.z; tg.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-try { if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+const cc = document.getElementById('contact3d');
+try { if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -539,6 +539,16 @@ html.no3d #price3d,html.no3d #bill3d{display:none}
 .fc svg{width:56px;height:56px}
 html.icons3d #features .fc svg{visibility:hidden}
 html.no3d #wave3d,html.no3d #feat3d{display:none}
+
+/* ================= contact 3D ================= */
+.c3d{position:relative;margin-top:22px;height:clamp(300px,30vw,380px);border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--neon) 14%,transparent),transparent 65%),var(--glass);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);box-shadow:0 26px 70px -34px var(--glow)}
+#contact3d{width:100%;height:100%;display:block}
+.c3dcap{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--mute);background:var(--glass);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);border-radius:99px;padding:6px 12px;display:flex;align-items:center;gap:8px}
+.c3dcap::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff7a59;box-shadow:0 0 10px #ff7a59}
+#contact .ctile{transition:transform .3s,box-shadow .3s}
+#contact .ctile:hover{transform:perspective(700px) translateZ(14px) rotateX(4deg)}
+#cForm{transform-style:preserve-3d}
+html.no3d .c3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -688,6 +698,7 @@ html.no3d #wave3d,html.no3d #feat3d{display:none}
    <div class="ctile"><b>Email</b><a href="mailto:viyacraze@gmail.com">viyacraze@gmail.com</a></div>
    <div class="ctile"><b>Phone and WhatsApp</b><span>+91 91410 73918</span><a class="wa" href="https://wa.me/919141073918" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
    <div class="ctile"><b>Start your free trial or sign in</b><a href="https://crm.viyacraze.in/">crm.viyacraze.in</a><span class="mute small">Try ChatNest free for 7 days, or log in to your workspace if you are already a customer.</span></div>
+   <div class="c3d"><canvas id="contact3d" role="img" aria-label="3D globe with a pin on Bengaluru, where VIYA IT Services is based, and a paper plane carrying messages around it"></canvas><span class="c3dcap">Based in Bengaluru · replying on WhatsApp</span></div>
   </div>
   <form class="box" id="cForm">
    <div class="grid2" style="gap:0 14px">
