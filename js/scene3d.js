@@ -502,10 +502,74 @@ function contact(canvas, form) {
   });
 }
 
+/* ---------------- FAQ: a 3D question mark that becomes a tick ---------------- */
+function faq(canvas, list) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+  camera.position.set(0, 0.2, 9); camera.lookAt(0, 0, 0);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const rig = new THREE.Group(); scene.add(rig);
+  const glossy = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.15, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08, emissive: c, emissiveIntensity: dark ? 0.25 : 0.08 });
+  // glass speech bubble behind
+  const bub = new THREE.Mesh(bubbleGeometry(3.6, 3.2, 1.1, 0.5, true), new THREE.MeshPhysicalMaterial({ color: dark ? 0x1a3a30 : 0xffffff, roughness: 0.1, clearcoat: 1, transparent: true, opacity: dark ? 0.55 : 0.7, emissive: neon, emissiveIntensity: dark ? 0.06 : 0 }));
+  bub.position.z = -0.9; rig.add(bub);
+  // question mark: tube hook + dot
+  const hook = [];
+  for (let i = 0; i <= 40; i++) { const a = THREE.MathUtils.lerp(Math.PI * 0.95, -Math.PI * 0.45, i / 40); hook.push(new THREE.Vector3(Math.cos(a) * 0.62, 0.62 + Math.sin(a) * 0.62, 0)); }
+  hook.push(new THREE.Vector3(0.12, -0.05, 0), new THREE.Vector3(0, -0.3, 0), new THREE.Vector3(0, -0.45, 0));
+  const q = new THREE.Group();
+  q.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hook), 120, 0.17, 24, false), glossy(0x25c76a)));
+  const qdot = new THREE.Mesh(new THREE.SphereGeometry(0.21, 32, 24), glossy(0x25c76a)); qdot.position.y = -0.95; q.add(qdot);
+  [hook[0], hook[hook.length - 1]].forEach(p => { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), glossy(0x25c76a)); cap.position.copy(p); q.add(cap); });
+  q.position.y = 0.05; rig.add(q);
+  // tick
+  const tk = new THREE.Group();
+  const tickPts = [new THREE.Vector3(-0.85, 0.05, 0), new THREE.Vector3(-0.25, -0.55, 0), new THREE.Vector3(0.95, 0.75, 0)];
+  tk.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tickPts, false, 'catmullrom', 0.01), 60, 0.2, 24, false), glossy(0x5cf2a4)));
+  tickPts.forEach((p, i) => { if (i !== 1) { const c = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), glossy(0x5cf2a4)); c.position.copy(p); tk.add(c); } });
+  tk.scale.setScalar(0.001); rig.add(tk);
+  // little orbiting bubbles
+  const minis = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Mesh(bubbleGeometry(0.8, 0.55, 0.2, 0.14, i % 2 === 0), glossy([0x62d6ff, 0xffcf5c, 0xff8fb0, 0x9f8cff, 0x5cf2a4][i])); m.scale.setScalar(0.55); m.userData = { a: (i / 5) * Math.PI * 2, r: 2.35 + (i % 2) * 0.35, y: (i - 2) * 0.45 }; rig.add(m); return m; });
+  // burst particles
+  const B = 60, bp = new Float32Array(B * 3), bv = [];
+  for (let i = 0; i < B; i++) bv.push(new THREE.Vector3());
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+  const burst = new THREE.Points(bg, new THREE.PointsMaterial({ color: neon, size: 0.09, transparent: true, opacity: 0, depthWrite: false }));
+  rig.add(burst);
+  let answered = 0, spin = 0, burstT = 9;
+  const pop = () => {
+    answered = 1; spin += Math.PI * 2; burstT = 0;
+    for (let i = 0; i < B; i++) { bp[i * 3] = bp[i * 3 + 1] = bp[i * 3 + 2] = 0; bv[i].set(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(2 + Math.random() * 2.5); }
+    clearTimeout(pop.t); pop.t = setTimeout(() => { answered = 0; }, 2600);
+  };
+  list.addEventListener('toggle', e => { if (e.target.open) pop(); }, true);
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  canvas.closest('section').addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); m.tx = (e.clientX - (r.left + r.width / 2)) / innerWidth; m.ty = (e.clientY - (r.top + r.height / 2)) / innerHeight; }, { passive: true });
+  let rotY = 0, last = 0, qs = 1, ts = 0.001;
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    const dt = Math.min(0.05, t - last); last = t;
+    m.x += (m.tx - m.x) * 0.06; m.y += (m.ty - m.y) * 0.06;
+    rotY += (spin - rotY) * 0.08;
+    rig.rotation.y = m.x * 1.4 + Math.sin(t * 0.6) * 0.15;
+    rig.rotation.x = m.y * 0.8;
+    q.rotation.y = rotY + Math.sin(t * 0.9) * 0.3;
+    q.position.y = 0.05 + Math.sin(t * 1.3) * 0.1;
+    qs += ((answered ? 0.001 : 1) - qs) * 0.14; ts += ((answered ? 1 : 0.001) - ts) * 0.14;
+    q.scale.setScalar(Math.max(0.001, qs)); tk.scale.setScalar(Math.max(0.001, ts)); tk.rotation.y = rotY;
+    minis.forEach((mm, i) => { const u = mm.userData, a = u.a + t * 0.35 * (i % 2 ? -1 : 1); mm.position.set(Math.cos(a) * u.r, u.y + Math.sin(t + i) * 0.15, Math.sin(a) * u.r * 0.6); mm.rotation.y = -a; });
+    burstT += dt;
+    if (burstT < 1.4) { for (let i = 0; i < B; i++) { bp[i * 3] += bv[i].x * dt; bp[i * 3 + 1] += bv[i].y * dt; bp[i * 3 + 2] += bv[i].z * dt; bv[i].multiplyScalar(0.97); } bg.attributes.position.needsUpdate = true; burst.material.opacity = 1 - burstT / 1.4; } else burst.material.opacity = 0;
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d');
-try { if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d');
+try { if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }

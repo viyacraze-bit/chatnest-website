@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -549,6 +549,19 @@ html.no3d #wave3d,html.no3d #feat3d{display:none}
 #contact .ctile:hover{transform:perspective(700px) translateZ(14px) rotateX(4deg)}
 #cForm{transform-style:preserve-3d}
 html.no3d .c3d{display:none}
+
+/* ================= FAQ 3D ================= */
+.faqwrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.faq3d{position:sticky;top:110px;height:clamp(320px,34vw,460px);border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--neon) 16%,transparent),transparent 65%),var(--glass);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);box-shadow:0 30px 80px -34px var(--glow)}
+#faq3d{width:100%;height:100%;display:block}
+.faqcap::before{background:var(--neon)!important;box-shadow:0 0 10px var(--glow)!important}
+@media(max-width:860px){.faqwrap{grid-template-columns:minmax(0,1fr)}.faq3d{position:relative;top:0;height:280px}}
+details.faq{transition:transform .3s,background .3s;transform-origin:50% 50%}
+details.faq:hover{transform:perspective(800px) translateZ(12px);background:color-mix(in srgb,var(--neon) 5%,transparent)}
+details.faq.opening .ans p{animation:faqflip .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+@keyframes faqflip{from{opacity:0;transform:perspective(700px) rotateX(-75deg) translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){details.faq.opening .ans p{animation:none}details.faq:hover{transform:none}}
+html.no3d .faq3d{display:none}html.no3d .faqwrap{grid-template-columns:minmax(0,1fr)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -684,9 +697,12 @@ html.no3d .c3d{display:none}
 </section>
 
 <section class="band" id="faq" style="background:var(--soft)">
- <div class="wrap" style="max-width:820px">
-  <h2>Questions</h2>
-  <div id="faqList"></div>
+ <div class="wrap faqwrap">
+  <div class="faq3d"><canvas id="faq3d" role="img" aria-label="3D question mark that turns into a tick when you open an answer"></canvas><span class="c3dcap faqcap">Open any question</span></div>
+  <div class="faqcol">
+   <h2>Questions</h2>
+   <div id="faqList"></div>
+  </div>
  </div>
 </section>
 
