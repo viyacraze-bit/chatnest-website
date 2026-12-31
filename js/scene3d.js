@@ -4,7 +4,8 @@
 import * as THREE from '../vendor/three-0.170.0.module.min.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DPR = Math.min(devicePixelRatio || 1, 1.75);
+const SMALL = innerWidth < 700;
+const DPR = Math.min(devicePixelRatio || 1, SMALL ? 1.5 : 1.75);
 
 // Read a CSS colour (including light-dark()) as a resolved THREE.Color.
 function cssColor(expr) {
@@ -46,7 +47,10 @@ function canvasTex(w, h, draw) {
 function rr(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
 function makeRenderer(canvas) {
-  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !SMALL, powerPreference: 'low-power' });
+  // if the phone runs out of graphics memory, hide this scene instead of showing a black box
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.style.display = 'none'; });
+  r.setClearColor(0x000000, 0);
   r.setPixelRatio(DPR);
   r.outputColorSpace = THREE.SRGBColorSpace;
   r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -55,13 +59,13 @@ function makeRenderer(canvas) {
 }
 
 // Runs a loop only while the canvas is on screen and the tab is visible.
-function loop(canvas, frame) {
+function loop(canvas, frame, watch = canvas) {
   let on = false, raf = 0, t0 = performance.now();
   const tick = now => { frame((now - t0) / 1000); if (on) raf = requestAnimationFrame(tick); };
   const start = () => { if (!on && !document.hidden) { on = true; raf = requestAnimationFrame(tick); } };
   const stop = () => { on = false; cancelAnimationFrame(raf); };
   if (calm) { frame(1.2); return; }
-  new IntersectionObserver(es => (es[0].isIntersecting ? start() : stop()), { threshold: 0.01 }).observe(canvas);
+  new IntersectionObserver(es => (es[0].isIntersecting ? start() : stop()), { threshold: 0 }).observe(watch);
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 }
 
@@ -361,6 +365,8 @@ function featureIcons(canvas, section) {
   let hovered = -1;
   cards.forEach((c, i) => { c.addEventListener('pointerenter', () => (hovered = i)); c.addEventListener('pointerleave', () => { if (hovered === i) hovered = -1; }); });
   document.documentElement.classList.add('icons3d');
+  canvas.style.visibility = 'hidden';
+  new IntersectionObserver(es => { canvas.style.visibility = es[0].isIntersecting ? 'visible' : 'hidden'; }).observe(section);
 
   loop(canvas, t => {
     const cr = canvas.getBoundingClientRect();
@@ -389,7 +395,7 @@ function featureIcons(canvas, section) {
       renderer.render(scene, camera);
       g.visible = false;
     });
-  });
+  }, section);
 }
 
 /* ---------------- Features: undulating 3D wave of light behind the cards ---------------- */
@@ -685,10 +691,79 @@ function allFeatures(canvas) {
   });
 }
 
+/* ---------------- Video: 3D play button, film strips, projector light ---------------- */
+function videoStage(canvas, video, frame) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  camera.position.set(0, 0, 18);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const G = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.18, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1, emissive: c, emissiveIntensity: dark ? 0.2 : 0.06, ...o });
+  // play / pause button in a ring
+  const btn = new THREE.Group(); scene.add(btn);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.35, 64), G(0x25c76a)); disc.rotation.x = Math.PI / 2; btn.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.06, 12, 96), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.8 })); btn.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.025, 8, 96), new THREE.MeshBasicMaterial({ color: 0x62d6ff, transparent: true, opacity: 0.6 })); btn.add(ring2);
+  const tri = new THREE.Shape(); tri.moveTo(-0.32, -0.5); tri.lineTo(0.55, 0); tri.lineTo(-0.32, 0.5); tri.closePath();
+  const triG = new THREE.ExtrudeGeometry(tri, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 4 }); triG.center();
+  const play = new THREE.Mesh(triG, G(0xffffff)); play.position.z = 0.32; btn.add(play);
+  const bars = [-0.22, 0.22].map(x => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.95, 0.25), G(0xffffff)); b.position.set(x, 0, 0.32); b.scale.setScalar(0.001); btn.add(b); return b; });
+  // curved film strips
+  const filmTex = canvasTex(1024, 128, (g, w, h) => {
+    g.fillStyle = '#0d1a16'; g.fillRect(0, 0, w, h);
+    for (let x = 6; x < w; x += 32) { g.fillStyle = '#e6f6ee'; g.fillRect(x, 8, 16, 12); g.fillRect(x, h - 20, 16, 12); }
+    const cs = ['#25c76a', '#62d6ff', '#ffcf5c', '#ff8fb0', '#9fe2bf', '#5cf2a4'];
+    for (let i = 0; i < 8; i++) { const x = 10 + i * 127; const gr = g.createLinearGradient(x, 0, x + 110, h); gr.addColorStop(0, cs[i % 6]); gr.addColorStop(1, '#0d1a16'); g.fillStyle = gr; g.fillRect(x, 30, 108, 68);
+      g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.moveTo(x + 46, 50); g.lineTo(x + 66, 64); g.lineTo(x + 46, 78); g.fill(); }
+  });
+  filmTex.wrapS = THREE.RepeatWrapping; filmTex.repeat.set(2, 1);
+  const strips = [{ r: 7.5, y: 2.6, tilt: 0.35, sp: 0.06 }, { r: 8.5, y: -3.2, tilt: -0.28, sp: -0.045 }].map(o => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r, o.r, 1.0, 96, 1, true, 0, Math.PI * 1.25), new THREE.MeshStandardMaterial({ map: filmTex.clone(), side: THREE.DoubleSide, roughness: 0.5, transparent: true, opacity: dark ? 0.9 : 0.8 }));
+    m.material.map.needsUpdate = true; m.material.map.wrapS = THREE.RepeatWrapping; m.material.map.repeat.set(3, 1);
+    m.position.set(0, o.y, -9); m.rotation.set(o.tilt, 0, o.tilt * 0.4); m.userData = o; scene.add(m); return m;
+  });
+  // projector light cone and dust
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(4.5, 12, 48, 1, true), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(cone);
+  const N = 260, pos = new Float32Array(N * 3); let sd = 21; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 30; pos[i * 3 + 1] = (rnd() - 0.5) * 16; pos[i * 3 + 2] = -rnd() * 10; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, transparent: true, opacity: dark ? 0.6 : 0.35, depthWrite: false })); scene.add(dust);
+  let playing = 0, pv = 0;
+  if (video) {
+    video.addEventListener('play', () => { playing = 1; frame?.classList.add('playing'); });
+    ['pause', 'ended'].forEach(ev => video.addEventListener(ev, () => { playing = 0; frame?.classList.remove('playing'); }));
+  }
+  const m = { x: 0, tx: 0 };
+  addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - 0.5; }, { passive: true });
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    const T = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), hh = T * 18, hw = hh * camera.aspect;
+    m.x += (m.tx - m.x) * 0.05; pv += (playing - pv) * 0.1;
+    // the button sits in the top-right corner beside the heading
+    const narrow = camera.aspect < 1;
+    btn.position.set(hw * (narrow ? 0.62 : 0.74), hh * (narrow ? -0.8 : 0.6), 0);
+    btn.scale.setScalar(narrow ? 0.45 : 0.8);
+    btn.rotation.y = Math.sin(t * 0.8) * 0.5 + m.x * 0.6 + pv * t * 1.5;
+    btn.rotation.x = Math.sin(t * 0.6) * 0.15;
+    btn.position.y += Math.sin(t * 1.4) * 0.15;
+    play.scale.setScalar(Math.max(0.001, 1 - pv)); bars.forEach(b => b.scale.setScalar(Math.max(0.001, pv)));
+    ring.rotation.z = t * (0.4 + pv * 2); ring2.rotation.z = -t * (0.25 + pv * 1.5);
+    ring.scale.setScalar(1 + pv * 0.12 * Math.sin(t * 6));
+    strips.forEach((s, i) => { s.rotation.y = t * s.userData.sp * (1 + pv * 5) + m.x * 0.3; s.position.y = (i ? -1 : 1) * hh * 0.22; s.visible = !narrow; s.material.opacity = dark ? 0.85 : 0.6; });
+    cone.position.set(btn.position.x * 0.5, btn.position.y * 0.5, -6); cone.lookAt(0, -hh * 0.3, 0); cone.rotateX(Math.PI / 2);
+    cone.material.opacity = 0.04 + pv * 0.08;
+    dust.rotation.y = t * 0.02; dust.position.y = Math.sin(t * 0.3) * 0.3;
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d');
-try { if (al) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d'), vd = document.getElementById('vid3d');
+if (SMALL) { [fw, al, pc, vd].forEach(c => c && (c.style.display = 'none')); }
+try { if (vd && !SMALL) videoStage(vd, document.getElementById('promo'), document.querySelector('.vid')); if (al && !SMALL) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc && !SMALL) pricing(pc); if (bc) bill(bc); if (fw && !SMALL) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }
