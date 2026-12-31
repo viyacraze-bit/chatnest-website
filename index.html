@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, a 3D setup journey in How it works, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -562,6 +562,11 @@ details.faq.opening .ans p{animation:faqflip .7s cubic-bezier(.2,.8,.2,1) both;t
 @keyframes faqflip{from{opacity:0;transform:perspective(700px) rotateX(-75deg) translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){details.faq.opening .ans p{animation:none}details.faq:hover{transform:none}}
 html.no3d .faq3d{display:none}html.no3d .faqwrap{grid-template-columns:minmax(0,1fr)}
+
+/* ================= How it works 3D ================= */
+.how3d{position:relative;height:clamp(260px,30vw,380px);margin-top:28px;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--neon) 14%,transparent),transparent 70%),var(--glass);border:1px solid color-mix(in srgb,var(--neon) 28%,transparent);box-shadow:0 30px 80px -36px var(--glow)}
+#how3d{width:100%;height:100%;display:block;cursor:pointer}
+html.no3d .how3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -633,6 +638,7 @@ html.no3d .faq3d{display:none}html.no3d .faqwrap{grid-template-columns:minmax(0,
 <section class="band" id="how" style="background:var(--soft)">
  <div class="wrap">
   <h2>Live in an afternoon</h2>
+  <div class="how3d"><canvas id="how3d" role="img" aria-label="3D path with four stations for the four setup steps. Click a station to jump to that step."></canvas></div>
   <div class="steps" id="stepList"></div>
  </div>
 </section>
@@ -1330,7 +1336,8 @@ if(pr&&'IntersectionObserver' in window&&!calm){const o=new IntersectionObserver
 
 /* --- how it works: auto-playing interactive stepper --- */
 const st=$$('#stepList > div');let si=0,stT=null;
-const setStep=i=>{si=i;st.forEach((d,k)=>{d.classList.toggle('act',k===i);d.classList.toggle('done',k<i)})};
+const setStep=i=>{si=i;st.forEach((d,k)=>{d.classList.toggle('act',k===i);d.classList.toggle('done',k<i)});window.__howStep=i;window.dispatchEvent(new CustomEvent('howstep',{detail:i}))};
+window.__howSet=i=>{clearInterval(stT);setStep(i)};
 st.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.addEventListener('click',()=>{clearInterval(stT);setStep(i)});d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clearInterval(stT);setStep(i)}})});
 if(st.length){setStep(0);if(!calm)stT=setInterval(()=>setStep((si+1)%st.length),2800)}
 

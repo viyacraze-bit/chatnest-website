@@ -566,10 +566,89 @@ function faq(canvas, list) {
   });
 }
 
+/* ---------------- How it works: a 3D journey through the four steps ---------------- */
+function how(canvas) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 3, 0.1, 100);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const G = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.2, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.12, emissive: c, emissiveIntensity: dark ? 0.15 : 0.04 });
+  const world = new THREE.Group(); scene.add(world);
+  const P = [new THREE.Vector3(-6.3, 0, 0.6), new THREE.Vector3(-2.1, 0, -0.7), new THREE.Vector3(2.1, 0, 0.7), new THREE.Vector3(6.3, 0, -0.6)];
+  const path = new THREE.CatmullRomCurve3([new THREE.Vector3(-8.5, 0, 1.4), ...P, new THREE.Vector3(8.5, 0, -1.2)]);
+  world.add(new THREE.Mesh(new THREE.TubeGeometry(path, 200, 0.045, 10, false), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.85 })));
+  const glowTube = new THREE.Mesh(new THREE.TubeGeometry(path, 200, 0.16, 10, false), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.12, depthWrite: false }));
+  world.add(glowTube);
+  // energy dots running along the track
+  const runners = Array.from({ length: 14 }, (_, i) => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x62d6ff : 0xffffff })); d.userData.o = i / 14; world.add(d); return d; });
+  // stations
+  const cols = [0x25c76a, 0x62d6ff, 0xffcf5c, 0xff7a59];
+  const stations = P.map((p, i) => {
+    const g = new THREE.Group(); g.position.copy(p); world.add(g);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.22, 64), G(dark ? 0x17302a : 0xf4fbf7)); pad.position.y = -0.11; g.add(pad);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.04, 8, 96), new THREE.MeshBasicMaterial({ color: cols[i], transparent: true })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; g.add(ring);
+    const halo = new THREE.Mesh(new THREE.RingGeometry(1.25, 1.75, 64), new THREE.MeshBasicMaterial({ color: cols[i], transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); halo.rotation.x = -Math.PI / 2; halo.position.y = 0.02; g.add(halo);
+    const obj = new THREE.Group(); obj.position.y = 0.2; g.add(obj);
+    g.userData = { ring, halo, obj, act: 0, i, pad };
+    return g;
+  });
+  // 1: phone with a link bubble
+  { const o = stations[0].userData.obj; const ph = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.4, 0.12), G(0x173a2b)); ph.position.y = 0.75; const sc = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.2), new THREE.MeshBasicMaterial({ color: 0x5cf2a4 })); sc.position.set(0, 0.75, 0.065); o.add(ph, sc); const b = new THREE.Mesh(bubbleGeometry(0.9, 0.6, 0.2, 0.12), G(0xffffff)); b.position.set(0.7, 1.55, 0.2); b.scale.setScalar(0.8); o.add(b); o.userData.b = b; }
+  // 2: three teammates
+  { const o = stations[1].userData.obj; o.userData.p = [[-0.6, 0xffd1df], [0, 0x9fe2bf], [0.6, 0xcdeaff]].map(([x, c], k) => { const f = new THREE.Group(); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), G(c)); hd.position.y = 0.95; const bd = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.35, 6, 16), G(c)); bd.position.y = 0.45; f.add(hd, bd); f.position.x = x; f.position.z = k === 1 ? 0.25 : 0; o.add(f); return f; }); }
+  // 3: contact cards stacking up
+  { const o = stations[2].userData.obj; o.userData.c = [0, 1, 2, 3, 4].map(k => { const c = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.07, 0.7), G([0xffffff, 0xfff0c2, 0xd9f0e4, 0xcdeaff, 0xffd1df][k])); c.userData.k = k; o.add(c); return c; }); }
+  // 4: rocket for "start selling"
+  { const o = stations[3].userData.obj; const r = new THREE.Group(); const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 1.1, 32), G(0xffffff)); body.position.y = 0.75; const nose = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.5, 32), G(0xff7a59)); nose.position.y = 1.55; const win = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshBasicMaterial({ color: 0x62d6ff })); win.position.set(0, 0.95, 0.27); r.add(body, nose, win);
+    [0, 1, 2].forEach(k => { const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.35, 0.3), G(0x25c76a)); const a = k * Math.PI * 2 / 3; fin.position.set(Math.sin(a) * 0.3, 0.3, Math.cos(a) * 0.3); fin.rotation.y = a; r.add(fin); });
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.6, 24), new THREE.MeshBasicMaterial({ color: 0xffcf5c, transparent: true, opacity: 0.9 })); flame.rotation.x = Math.PI; flame.position.y = -0.05; r.add(flame); o.add(r); o.userData.r = r; o.userData.f = flame; }
+  // the traveller: a glowing ChatNest bubble moving to the active step
+  const trav = new THREE.Mesh(bubbleGeometry(0.9, 0.65, 0.22, 0.16), G(0x25c76a)); trav.scale.setScalar(0.7); world.add(trav);
+  const tlight = new THREE.PointLight(neon, 8, 4); trav.add(tlight);
+  const uOf = i => [0.17, 0.39, 0.61, 0.83][i];
+  let active = window.__howStep || 0, u = uOf(active);
+  addEventListener('howstep', e => { active = e.detail; });
+  // click a station to jump to that step
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const pick = e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(stations, true)[0]; if (!hit) return -1; let o = hit.object; while (o && !stations.includes(o)) o = o.parent; return o ? o.userData.i : -1; };
+  canvas.addEventListener('click', e => { const i = pick(e); if (i >= 0 && window.__howSet) window.__howSet(i); });
+  let hov = -1; canvas.addEventListener('pointermove', e => { hov = pick(e); canvas.style.cursor = hov >= 0 ? 'pointer' : 'default'; });
+  canvas.addEventListener('pointerleave', () => { hov = -1; });
+  const look = new THREE.Vector3();
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    // frame all four stations at any width
+    const wide = camera.aspect;
+    const dist = Math.max(10.5, 31.5 / Math.max(0.5, wide));
+    camera.position.set(Math.sin(t * 0.15) * 1.2, dist * 0.42, dist * 0.78); camera.lookAt(look.set(0, 0.6, 0));
+    u += (uOf(active) - u) * 0.05;
+    const p = path.getPointAt(u), tan = path.getTangentAt(u);
+    trav.position.set(p.x, 0.55 + Math.sin(t * 3) * 0.12, p.z); trav.rotation.y = Math.atan2(tan.x, tan.z) - Math.PI / 2;
+    runners.forEach(d => { const k = (d.userData.o + t * 0.08) % 1; d.position.copy(path.getPointAt(k)); });
+    stations.forEach((s, i) => {
+      const ud = s.userData, on = i === active ? 1 : 0, h = i === hov ? 1 : 0;
+      ud.act += (on - ud.act) * 0.08;
+      ud.halo.material.opacity = 0.35 * ud.act + 0.15 * h;
+      ud.halo.scale.setScalar(1 + 0.08 * Math.sin(t * 4) * ud.act);
+      ud.obj.scale.setScalar(0.85 + 0.25 * ud.act + 0.08 * h);
+      ud.obj.rotation.y = Math.sin(t * 0.8 + i) * 0.4 + ud.act * t * 0.6;
+      ud.obj.position.y = 0.2 + ud.act * (0.15 + Math.sin(t * 2.5) * 0.06);
+      ud.ring.material.opacity = 0.45 + 0.55 * ud.act;
+    });
+    const o1 = stations[0].userData.obj.userData; o1.b.position.y = 1.55 + Math.sin(t * 2) * 0.1;
+    stations[1].userData.obj.userData.p.forEach((f, k) => { f.position.y = Math.max(0, Math.sin(t * 4 + k * 1.3)) * 0.18 * (0.3 + stations[1].userData.act); });
+    stations[2].userData.obj.userData.c.forEach(c => { const k = c.userData.k, ph = ((t * 0.5 + k * 0.2) % 1), a = stations[2].userData.act; c.position.set(0, 0.06 + k * 0.1 + (1 - Math.min(1, ph * 3)) * 0.8 * a, 0); c.rotation.y = (1 - Math.min(1, ph * 3)) * 1.2 * a + k * 0.08; });
+    const o4 = stations[3].userData.obj.userData, a4 = stations[3].userData.act;
+    o4.r.position.y = a4 * (0.3 + Math.sin(t * 3) * 0.08); o4.f.scale.set(1, 0.6 + a4 * (0.8 + Math.sin(t * 30) * 0.2), 1); o4.f.material.opacity = 0.3 + 0.6 * a4;
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d');
-try { if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d');
+try { if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }
