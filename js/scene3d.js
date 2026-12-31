@@ -126,9 +126,39 @@ function hero(canvas) {
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   addEventListener('pointermove', e => { mouse.tx = e.clientX / innerWidth - 0.5; mouse.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+  // click empty space in the hero: a new 3D chat bubble pops out there and floats away
+  const pops = [];
+  const section = canvas.closest('section');
+  const ndc = new THREE.Vector3(), dir = new THREE.Vector3();
+  section?.addEventListener('click', e => {
+    if (e.target.closest('a,button,input,form,.mock,.stk,.mwrapo,label')) return;
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1, 0.5).unproject(camera);
+    dir.copy(ndc).sub(camera.position).normalize();
+    const p = camera.position.clone().add(dir.multiplyScalar((camera.position.z - 1) / -dir.z));
+    const col = palette[pops.length % palette.length];
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(pops.length % 2 ? geoR : geoL, new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.18, clearcoat: 1, transparent: true, opacity: 1, emissive: dark ? col : 0x000000, emissiveIntensity: dark ? 0.15 : 0 })));
+    const dts = [-0.5, 0, 0.5].map(dx => { const d = new THREE.Mesh(dotGeo, new THREE.MeshStandardMaterial({ color: 0xff7a59 })); d.position.set(dx, 0, 0.32); g.add(d); return d; });
+    g.position.copy(p).sub(world.position); g.scale.setScalar(0.01);
+    g.userData = { born: performance.now() / 1000, vx: (Math.random() - 0.5) * 0.6, spin: (Math.random() - 0.5) * 2, dts };
+    world.add(g); pops.push(g);
+    if (pops.length > 14) { const old = pops.shift(); world.remove(old); }
+  });
 
   loop(canvas, t => {
     fit(renderer, camera, canvas);
+    const now = performance.now() / 1000;
+    for (let i = pops.length - 1; i >= 0; i--) {
+      const g = pops[i], u = g.userData, a = now - u.born;
+      const k = Math.min(1, a / 0.45), sc = a < 0.45 ? 1.25 * Math.sin(k * Math.PI * 0.62) / Math.sin(Math.PI * 0.62) : 1;
+      g.scale.setScalar(Math.max(0.01, sc * 0.9));
+      g.position.y += 0.025; g.position.x += u.vx * 0.02; g.rotation.y += u.spin * 0.02; g.rotation.z = Math.sin(a * 2) * 0.15;
+      u.dts.forEach((d, j) => d.scale.setScalar(0.8 + 0.4 * Math.max(0, Math.sin(a * 6 - j * 0.8))));
+      const fade = Math.max(0, 1 - Math.max(0, a - 3) / 1.5);
+      g.children[0].material.opacity = fade;
+      if (fade <= 0) { world.remove(g); pops.splice(i, 1); }
+    }
     mouse.x += (mouse.tx - mouse.x) * 0.05; mouse.y += (mouse.ty - mouse.y) * 0.05;
     const sc = Math.min(1, scrollY / innerHeight);
     world.rotation.y = mouse.x * 0.35;
