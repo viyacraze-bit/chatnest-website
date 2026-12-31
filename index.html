@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -531,6 +531,14 @@ html.fx .fc.rv.in,html.fx .plan.rv.in{transform:perspective(900px) rotateX(var(-
 @keyframes bestfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media(prefers-reduced-motion:reduce){.plan.best{animation:none}}
 html.no3d #price3d,html.no3d #bill3d{display:none}
+
+/* ================= features 3D ================= */
+#wave3d{position:absolute;left:0;right:0;bottom:0;width:100%;height:70%;z-index:0;pointer-events:none;display:block;-webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}
+#feat3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+#features .wrap{position:relative;z-index:1}
+.fc svg{width:56px;height:56px}
+html.icons3d #features .fc svg{visibility:hidden}
+html.no3d #wave3d,html.no3d #feat3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -590,6 +598,8 @@ html.no3d #price3d,html.no3d #bill3d{display:none}
 
 <section class="band deco" id="features">
  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
+ <canvas id="wave3d" aria-hidden="true"></canvas>
+ <canvas id="feat3d" aria-hidden="true"></canvas>
  <div class="wrap">
   <h2>Built for teams that sell on WhatsApp</h2>
   <p class="mute">Everything a shop, agency or service business needs once WhatsApp becomes the main sales channel.</p>

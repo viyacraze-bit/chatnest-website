@@ -326,8 +326,106 @@ function bill(canvas) {
   });
 }
 
+/* ---------------- Features: a 3D icon on every card (one shared canvas) ---------------- */
+function featureIcons(canvas, section) {
+  const cards = [...section.querySelectorAll('.fc')];
+  const slots = cards.map(c => c.querySelector('svg'));
+  if (!cards.length) return;
+  const renderer = makeRenderer(canvas);
+  renderer.setScissorTest(true);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0.4, 6.2); camera.lookAt(0, 0, 0);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const P = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.22, metalness: 0.08, clearcoat: 1, clearcoatRoughness: 0.15, emissive: dark ? c : 0x000000, emissiveIntensity: dark ? 0.12 : 0, ...o });
+  const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  const ext = (shape, depth, m) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 4 }); g.center(); return new THREE.Mesh(g, m); };
+  const dots = (g, z, col) => [-0.38, 0, 0.38].map(x => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), P(col)); d.position.set(x, 0.05, z); g.add(d); return d; });
+  const build = [
+    () => { const g = new THREE.Group(); g.add(new THREE.Mesh(bubbleGeometry(2, 1.35, 0.42, 0.3), P(0x25c76a))); g.userData.d = dots(g, 0.3, 0xffffff); return g; },                         // shared inbox
+    () => { const g = new THREE.Group(); const n = box(1.6, 1.6, 0.12, P(0xffd76a)); n.rotation.z = -0.12; g.add(n); const at = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.11, 16, 48, Math.PI * 1.7), P(0x2e9e6a)); at.position.z = 0.15; g.add(at); const c = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), P(0x2e9e6a)); c.position.z = 0.15; g.add(c); return g; }, // notes
+    () => { const g = new THREE.Group(); const f = new THREE.Mesh(new THREE.ConeGeometry(1.05, 1.3, 48, 1, true), P(0x62d6ff, { side: THREE.DoubleSide })); f.rotation.x = Math.PI; f.position.y = 0.35; g.add(f); const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.7, 24), P(0x62d6ff)); sp.position.y = -0.6; g.add(sp); g.userData.d = [0, 1, 2].map(i => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), P([0xff7a59, 0x25c76a, 0xffd76a][i])); g.add(d); return d; }); return g; }, // pipeline
+    () => { const g = new THREE.Group(); const h = new THREE.Mesh(new THREE.SphereGeometry(0.42, 32, 24), P(0xff8fb0)); h.position.y = 0.55; const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.55, 0.5, 8, 24), P(0xff8fb0)); b.position.y = -0.45; g.add(h, b); const tag = box(0.5, 0.28, 0.08, P(0x25c76a)); tag.position.set(0.55, -0.2, 0.5); tag.rotation.z = 0.3; g.add(tag); return g; }, // contacts
+    () => { const g = new THREE.Group(); const horn = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.5, 40, 1, true), P(0xff7a59, { side: THREE.DoubleSide })); horn.rotation.z = Math.PI / 2; horn.position.x = 0.25; const back = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.45, 24), P(0xff7a59)); back.rotation.z = Math.PI / 2; back.position.x = -0.65; g.add(horn, back); g.userData.w = [0, 1, 2].map(i => { const w = new THREE.Mesh(new THREE.TorusGeometry(0.35 + i * 0.25, 0.035, 8, 40, Math.PI / 2), P(0xffd76a)); w.rotation.z = -Math.PI / 4; w.position.x = 1.0; g.add(w); return w; }); return g; }, // broadcasts
+    () => { const s = new THREE.Shape(); s.moveTo(0.25, 1); s.lineTo(-0.55, -0.1); s.lineTo(-0.05, -0.1); s.lineTo(-0.3, -1); s.lineTo(0.6, 0.15); s.lineTo(0.08, 0.15); s.closePath(); return ext(s, 0.28, P(0xffcf3a, { emissive: 0xffcf3a, emissiveIntensity: dark ? 0.35 : 0.12 })); }, // quick replies
+    () => { const g = new THREE.Group(); const base = box(1.8, 0.1, 1.1, P(0xcfdcd5, { metalness: 0.8, roughness: 0.3 })); base.position.y = -0.55; const scr = box(1.7, 1.05, 0.07, P(0x14262d)); scr.position.set(0, 0.05, -0.5); scr.rotation.x = -0.15; const gl = box(1.5, 0.85, 0.02, new THREE.MeshBasicMaterial({ color: 0x5cf2a4 })); gl.position.set(0, 0.07, -0.45); gl.rotation.x = -0.15; const ph = box(0.42, 0.8, 0.06, P(0x173a2b)); ph.position.set(1.05, -0.15, 0.35); ph.rotation.y = -0.4; g.add(base, scr, gl, ph); return g; }, // any device
+    () => { const g = new THREE.Group(); const face = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.2, 48), P(0xffffff)); face.rotation.x = Math.PI / 2; const rim = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.1, 16, 64), P(0x25c76a)); g.add(face, rim); const hh = box(0.08, 0.5, 0.06, P(0x173a2b)); hh.geometry.translate(0, 0.25, 0); hh.position.z = 0.14; const mh = box(0.06, 0.75, 0.06, P(0xff7a59)); mh.geometry.translate(0, 0.37, 0); mh.position.z = 0.16; g.add(hh, mh); g.userData.h = [hh, mh]; return g; }, // reminders
+    () => { const g = new THREE.Group(); const head = box(1.5, 1.15, 1.0, P(0xe6f6ee)); g.add(head); const eyes = [-0.33, 0.33].map(x => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshBasicMaterial({ color: 0x25c76a })); e.position.set(x, 0.08, 0.51); g.add(e); return e; }); const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 12), P(0x173a2b)); ant.position.y = 0.78; const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff7a59 })); bulb.position.y = 1.0; g.add(ant, bulb); g.userData.e = eyes; return g; }, // chatbot
+    () => { const g = new THREE.Group(); g.userData.b = [0.5, 0.9, 0.7, 1.3].map((h, i) => { const b = box(0.32, 1, 0.32, P([0x9f8cff, 0x62d6ff, 0x5cf2a4, 0x25c76a][i])); b.geometry.translate(0, 0.5, 0); b.position.set(-0.6 + i * 0.4, -0.75, 0); b.userData.h = h; g.add(b); return b; }); return g; }, // dashboard
+    () => { const s = new THREE.Shape(); s.moveTo(0, 1); s.lineTo(0.85, 0.65); s.lineTo(0.8, -0.1); s.quadraticCurveTo(0.6, -0.75, 0, -1.05); s.quadraticCurveTo(-0.6, -0.75, -0.8, -0.1); s.lineTo(-0.85, 0.65); s.closePath(); const g = new THREE.Group(); g.add(ext(s, 0.25, P(0x2e9e6a))); const c1 = box(0.16, 0.45, 0.1, P(0xffffff)); c1.position.set(-0.18, -0.08, 0.22); c1.rotation.z = 0.8; const c2 = box(0.16, 0.8, 0.1, P(0xffffff)); c2.position.set(0.17, 0.05, 0.22); c2.rotation.z = -0.6; g.add(c1, c2); return g; }, // secure
+    () => { const g = new THREE.Group(); const cal = box(1.5, 1.45, 0.25, P(0xffffff)); const top = box(1.5, 0.38, 0.27, P(0xff7a59)); top.position.y = 0.55; g.add(cal, top); [-0.4, 0.4].map(x => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.04, 8, 24), P(0x173a2b)); r.position.set(x, 0.78, 0.05); g.add(r); }); const t = canvasTex(256, 256, (c, w, h) => { c.font = '800 190px "Space Grotesk",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#25c76a'; c.fillText('7', w / 2, h / 2 + 10); }); const n = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.85), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false })); n.position.set(0, -0.15, 0.14); g.add(n); return g; } // free trial
+  ];
+  const icons = cards.map((_, i) => { const g = (build[i] || build[0])(); g.visible = false; scene.add(g); g.userData.hover = 0; return g; });
+  let hovered = -1;
+  cards.forEach((c, i) => { c.addEventListener('pointerenter', () => (hovered = i)); c.addEventListener('pointerleave', () => { if (hovered === i) hovered = -1; }); });
+  document.documentElement.classList.add('icons3d');
+
+  loop(canvas, t => {
+    const cr = canvas.getBoundingClientRect();
+    const w = Math.round(cr.width), h = Math.round(cr.height);
+    if (!w || !h) return;
+    if (canvas.width !== Math.round(w * DPR) || canvas.height !== Math.round(h * DPR)) renderer.setSize(w, h, false);
+    renderer.setScissor(0, 0, w, h); renderer.setViewport(0, 0, w, h); renderer.clear();
+    icons.forEach((g, i) => {
+      const r = slots[i].getBoundingClientRect();
+      const pad = r.width * 0.6;
+      const x = r.left - cr.left - pad, y = r.top - cr.top - pad, s = r.width + pad * 2;
+      if (y + s < 0 || y > h) return;
+      if (cards[i].classList.contains('rv') && !cards[i].classList.contains('in')) return;
+      const u = g.userData; u.hover += ((hovered === i ? 1 : 0) - u.hover) * 0.12;
+      g.visible = true;
+      g.rotation.y = Math.sin(t * 0.9 + i) * 0.55 + u.hover * t * 3.2;
+      g.rotation.x = 0.18 + Math.sin(t * 0.7 + i * 2) * 0.12;
+      g.position.y = Math.sin(t * 1.6 + i) * 0.08;
+      g.scale.setScalar(1 + u.hover * 0.18);
+      if (u.d) u.d.forEach((d, k) => { if (i === 2) { const p = ((t * 0.6 + k / 3) % 1); d.position.set(Math.sin(p * 9) * 0.3 * (1 - p), 1.0 - p * 2.1, 0); } else d.scale.setScalar(0.8 + 0.4 * Math.max(0, Math.sin(t * 5 - k * 0.8))); });
+      if (u.w) u.w.forEach((wv, k) => { const p = (t * 0.8 + k / 3) % 1; wv.scale.setScalar(0.6 + p * 0.8); wv.material.opacity = 1 - p; wv.material.transparent = true; });
+      if (u.h) { u.h[0].rotation.z = -t * 0.4; u.h[1].rotation.z = -t * 2.4; }
+      if (u.e) u.e.forEach(e => e.scale.y = (Math.sin(t * 2.3 + i) > 0.96) ? 0.1 : 1);
+      if (u.b) u.b.forEach((b, k) => { b.scale.y = b.userData.h * (0.75 + 0.25 * Math.sin(t * 2 + k)) * (1 + u.hover * 0.3); });
+      renderer.setViewport(x, h - y - s, s, s); renderer.setScissor(x, h - y - s, s, s);
+      renderer.render(scene, camera);
+      g.visible = false;
+    });
+  });
+}
+
+/* ---------------- Features: undulating 3D wave of light behind the cards ---------------- */
+function featureWave(canvas) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 200);
+  camera.position.set(0, 9, 26); camera.lookAt(0, 0, 0);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  const X = 120, Z = 60, N = X * Z, pos = new Float32Array(N * 3);
+  for (let i = 0; i < X; i++) for (let j = 0; j < Z; j++) { const k = (i * Z + j) * 3; pos[k] = (i - X / 2) * 0.7; pos[k + 1] = 0; pos[k + 2] = (j - Z / 2) * 0.7; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uT: { value: 0 }, uC: { value: neon }, uC2: { value: new THREE.Color(0x62d6ff) }, uA: { value: dark ? 0.9 : 0.55 }, uM: { value: new THREE.Vector2() } },
+    vertexShader: `uniform float uT; uniform vec2 uM; varying float vH; varying float vD;
+      void main(){ vec3 p=position; float d=length(p.xz-uM*vec2(30.0,15.0));
+        p.y=sin(p.x*0.18+uT*1.2)*1.1+cos(p.z*0.25+uT*0.9)*0.9+sin(d*0.35-uT*3.0)*0.9*exp(-d*0.06);
+        vH=p.y; vec4 mv=modelViewMatrix*vec4(p,1.0); vD=-mv.z; gl_PointSize=(2.2+vH*0.6)*(40.0/vD); gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform vec3 uC; uniform vec3 uC2; uniform float uA; varying float vH; varying float vD;
+      void main(){ vec2 c=gl_PointCoord-0.5; if(length(c)>0.5) discard; float f=smoothstep(60.0,15.0,vD);
+        gl_FragColor=vec4(mix(uC2,uC,clamp(vH*0.4+0.5,0.0,1.0)),uA*f*(1.0-length(c)*1.6)); }`
+  });
+  scene.add(new THREE.Points(g, mat));
+  const m = { x: 0, y: 0, tx: 0, ty: 0 };
+  canvas.parentElement.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width - 0.5; m.ty = (e.clientY - r.top) / r.height - 0.5; }, { passive: true });
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    mat.uniforms.uT.value = t; mat.uniforms.uM.value.set(m.x * 2, m.y * 2);
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
-try { if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); window.__3d = true; }
+const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
+try { if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }
