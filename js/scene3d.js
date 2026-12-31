@@ -759,6 +759,19 @@ function videoStage(canvas, video, frame) {
   });
 }
 
+/* The ChatNest mark as a 3D model: bubble with a tail, three eggs, woven nest */
+function chatLogo(G, dark) {
+  const logo = new THREE.Group();
+  const sh = new THREE.Shape(); sh.absarc(0, 0, 1.6, Math.PI * 1.32, Math.PI * 1.32 + Math.PI * 2 - 0.5, false); sh.lineTo(-1.75, -1.85); sh.closePath();
+  const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 8, curveSegments: 48 }); bg.center();
+  const bubble = new THREE.Mesh(bg, G(0x25c76a, { emissive: 0x25c76a, emissiveIntensity: dark ? 0.2 : 0.05 })); logo.add(bubble);
+  const eggs = [[-0.55, 0.32, 0xffffff], [0, 0.42, 0xffffff], [0.55, 0.32, 0xff7a59]].map(([x, y, c]) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 24), G(c)); e.scale.set(1, 1.28, 0.9); e.position.set(x, y, 0.42); e.userData.y = y; logo.add(e); return e; });
+  const arc = []; for (let i = 0; i <= 30; i++) { const a = THREE.MathUtils.lerp(Math.PI * 1.12, Math.PI * 1.88, i / 30); arc.push(new THREE.Vector3(Math.cos(a) * 0.95, 0.15 + Math.sin(a) * 0.75, 0.42)); }
+  logo.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 60, 0.11, 12, false), G(0x063b30)));
+  for (let k = 0; k < 4; k++) { const a = THREE.MathUtils.lerp(Math.PI * 1.22, Math.PI * 1.78, k / 3); const st = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.22, 4, 8), G(0x063b30)); st.position.set(Math.cos(a) * 1.0, 0.15 + Math.sin(a) * 0.8 - 0.12, 0.45); st.rotation.z = a + Math.PI / 2 + 0.5; logo.add(st); }
+  return { logo, eggs };
+}
+
 /* ---------------- Footer: the ChatNest logo in 3D over a glowing horizon ---------------- */
 function footer(canvas) {
   const renderer = makeRenderer(canvas);
@@ -771,14 +784,7 @@ function footer(canvas) {
   const grid = new THREE.GridHelper(80, 60, neon, neon); grid.material.transparent = true; grid.material.opacity = dark ? 0.35 : 0.25; grid.position.y = -2.2; scene.add(grid);
   const sun = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshBasicMaterial({ color: dark ? 0x1d6b4c : 0xbfeed6, transparent: true, opacity: dark ? 0.8 : 0.55, toneMapped: false })); sun.position.set(0, 1.5, -30); scene.add(sun);
   // logo: round bubble with a tail, three eggs, woven nest
-  const logo = new THREE.Group(); scene.add(logo);
-  const sh = new THREE.Shape(); sh.absarc(0, 0, 1.6, Math.PI * 1.32, Math.PI * 1.32 + Math.PI * 2 - 0.5, false); sh.lineTo(-1.75, -1.85); sh.closePath();
-  const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 8, curveSegments: 48 }); bg.center();
-  const bubble = new THREE.Mesh(bg, G(0x25c76a, { emissive: 0x25c76a, emissiveIntensity: dark ? 0.2 : 0.05 })); logo.add(bubble);
-  const eggs = [[-0.55, 0.32, 0xffffff], [0, 0.42, 0xffffff], [0.55, 0.32, 0xff7a59]].map(([x, y, c]) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 24), G(c)); e.scale.set(1, 1.28, 0.9); e.position.set(x, y, 0.42); e.userData.y = y; logo.add(e); return e; });
-  const arc = []; for (let i = 0; i <= 30; i++) { const a = THREE.MathUtils.lerp(Math.PI * 1.12, Math.PI * 1.88, i / 30); arc.push(new THREE.Vector3(Math.cos(a) * 0.95, 0.15 + Math.sin(a) * 0.75, 0.42)); }
-  logo.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 60, 0.11, 12, false), G(0x063b30)));
-  for (let k = 0; k < 4; k++) { const a = THREE.MathUtils.lerp(Math.PI * 1.22, Math.PI * 1.78, k / 3); const st = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.22, 4, 8), G(0x063b30)); st.position.set(Math.cos(a) * 1.0, 0.15 + Math.sin(a) * 0.8 - 0.12, 0.45); st.rotation.z = a + Math.PI / 2 + 0.5; logo.add(st); }
+  const { logo, eggs } = chatLogo(G, dark); scene.add(logo);
   const halo = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.6 })); logo.add(halo);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: dark ? 0.35 : 0.12, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -2.18; scene.add(shadow);
   // stars / sparks
@@ -814,11 +820,37 @@ function footer(canvas) {
   });
 }
 
+/* ---------------- Navigation: a tiny live 3D logo ---------------- */
+function navLogo(canvas, link) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+  camera.position.set(0, 0, 9.2);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x0b2a1f, 1.4));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 4, 6); scene.add(key);
+  const G = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
+  const { logo, eggs } = chatLogo(G, dark); scene.add(logo);
+  let hover = 0, hv = 0, spin = 0, sv = 0;
+  link.addEventListener('pointerenter', () => { hover = 1; spin += Math.PI * 2; });
+  link.addEventListener('pointerleave', () => { hover = 0; });
+  document.documentElement.classList.add('navlogo3d');
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    hv += (hover - hv) * 0.12; sv += (spin - sv) * 0.07;
+    logo.rotation.y = Math.sin(t * 0.9) * 0.45 + sv; logo.rotation.x = Math.sin(t * 0.7) * 0.12;
+    logo.position.y = Math.sin(t * 1.6) * 0.1;
+    logo.scale.setScalar(1 + hv * 0.08);
+    eggs.forEach((e, i) => { e.position.y = e.userData.y + Math.max(0, Math.sin(t * 3.2 - i * 0.6)) * (0.05 + hv * 0.14); });
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d'), vd = document.getElementById('vid3d'), ft = document.getElementById('foot3d');
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d'), vd = document.getElementById('vid3d'), ft = document.getElementById('foot3d'), nv = document.getElementById('nav3d');
 if (SMALL) { [fw, al, pc, vd].forEach(c => c && (c.style.display = 'none')); }
-try { if (ft) footer(ft); if (vd && !SMALL) videoStage(vd, document.getElementById('promo'), document.querySelector('.vid')); if (al && !SMALL) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc && !SMALL) pricing(pc); if (bc) bill(bc); if (fw && !SMALL) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+try { if (nv && !SMALL) navLogo(nv, nv.closest('a')); if (ft) footer(ft); if (vd && !SMALL) videoStage(vd, document.getElementById('promo'), document.querySelector('.vid')); if (al && !SMALL) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc && !SMALL) pricing(pc); if (bc) bill(bc); if (fw && !SMALL) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }
