@@ -759,11 +759,66 @@ function videoStage(canvas, video, frame) {
   });
 }
 
+/* ---------------- Footer: the ChatNest logo in 3D over a glowing horizon ---------------- */
+function footer(canvas) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 3, 0.1, 200);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const G = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08, ...o });
+  // horizon grid
+  const grid = new THREE.GridHelper(80, 60, neon, neon); grid.material.transparent = true; grid.material.opacity = dark ? 0.35 : 0.25; grid.position.y = -2.2; scene.add(grid);
+  const sun = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshBasicMaterial({ color: dark ? 0x1d6b4c : 0xbfeed6, transparent: true, opacity: dark ? 0.8 : 0.55, toneMapped: false })); sun.position.set(0, 1.5, -30); scene.add(sun);
+  // logo: round bubble with a tail, three eggs, woven nest
+  const logo = new THREE.Group(); scene.add(logo);
+  const sh = new THREE.Shape(); sh.absarc(0, 0, 1.6, Math.PI * 1.32, Math.PI * 1.32 + Math.PI * 2 - 0.5, false); sh.lineTo(-1.75, -1.85); sh.closePath();
+  const bg = new THREE.ExtrudeGeometry(sh, { depth: 0.45, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.12, bevelSegments: 8, curveSegments: 48 }); bg.center();
+  const bubble = new THREE.Mesh(bg, G(0x25c76a, { emissive: 0x25c76a, emissiveIntensity: dark ? 0.2 : 0.05 })); logo.add(bubble);
+  const eggs = [[-0.55, 0.32, 0xffffff], [0, 0.42, 0xffffff], [0.55, 0.32, 0xff7a59]].map(([x, y, c]) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 24), G(c)); e.scale.set(1, 1.28, 0.9); e.position.set(x, y, 0.42); e.userData.y = y; logo.add(e); return e; });
+  const arc = []; for (let i = 0; i <= 30; i++) { const a = THREE.MathUtils.lerp(Math.PI * 1.12, Math.PI * 1.88, i / 30); arc.push(new THREE.Vector3(Math.cos(a) * 0.95, 0.15 + Math.sin(a) * 0.75, 0.42)); }
+  logo.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 60, 0.11, 12, false), G(0x063b30)));
+  for (let k = 0; k < 4; k++) { const a = THREE.MathUtils.lerp(Math.PI * 1.22, Math.PI * 1.78, k / 3); const st = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.22, 4, 8), G(0x063b30)); st.position.set(Math.cos(a) * 1.0, 0.15 + Math.sin(a) * 0.8 - 0.12, 0.45); st.rotation.z = a + Math.PI / 2 + 0.5; logo.add(st); }
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.03, 8, 120), new THREE.MeshBasicMaterial({ color: neon, transparent: true, opacity: 0.6 })); logo.add(halo);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: dark ? 0.35 : 0.12, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = -2.18; scene.add(shadow);
+  // stars / sparks
+  const N = 200, pos = new Float32Array(N * 3); let sd = 31; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 50; pos[i * 3 + 1] = rnd() * 14 - 1; pos[i * 3 + 2] = -5 - rnd() * 30; }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: neon, size: 0.08, transparent: true, opacity: dark ? 0.8 : 0.5 })));
+  // interaction: the logo watches the mouse; clicking it hops and scrolls to the top
+  const m = { x: 0, y: 0, tx: 0, ty: 0 }; let hop = 9, hover = 0, hv = 0;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width - 0.5; m.ty = (e.clientY - r.top) / r.height - 0.5; ndc.set(m.tx * 2, -m.ty * 2); ray.setFromCamera(ndc, camera); hover = ray.intersectObject(logo, true).length ? 1 : 0; canvas.style.cursor = hover ? 'pointer' : 'default'; });
+  canvas.addEventListener('pointerleave', () => { m.tx = m.ty = 0; hover = 0; });
+  canvas.addEventListener('click', () => { if (!hover) return; hop = 0; setTimeout(() => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }), 450); });
+  let last = 0;
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    const dt = Math.min(0.05, t - last); last = t;
+    const narrow = camera.aspect < 1.4;
+    camera.position.set(0, 1.2, narrow ? 15 : 11); camera.lookAt(0, 0, 0);
+    m.x += (m.tx - m.x) * 0.06; m.y += (m.ty - m.y) * 0.06; hv += (hover - hv) * 0.1;
+    const lx = narrow ? 0 : Math.tan(THREE.MathUtils.degToRad(18)) * 11 * camera.aspect * 0.45;
+    hop += dt;
+    const jump = hop < 0.9 ? Math.sin((hop / 0.9) * Math.PI) * 1.6 : 0;
+    logo.position.set(lx, (narrow ? -0.6 : 0.2) + Math.sin(t * 1.4) * 0.15 + jump, 0);
+    logo.rotation.y = m.x * 1.2 + Math.sin(t * 0.6) * 0.25 + (hop < 0.9 ? (hop / 0.9) * Math.PI * 2 : 0);
+    logo.rotation.x = m.y * 0.5;
+    logo.scale.setScalar((narrow ? 0.85 : 1) * (1 + hv * 0.08));
+    eggs.forEach((e, i) => { e.position.y = e.userData.y + Math.max(0, Math.sin(t * 3 - i * 0.6)) * 0.08 * (1 + hv * 2); });
+    halo.rotation.z = t * 0.3; halo.rotation.x = Math.sin(t * 0.5) * 0.3;
+    shadow.position.x = lx; sun.position.x = lx * 2.6; shadow.scale.setScalar(1 - jump * 0.25); shadow.material.opacity = (dark ? 0.35 : 0.12) * (1 - jump * 0.4);
+    grid.position.z = (t * 1.5) % (80 / 60);
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d'), vd = document.getElementById('vid3d');
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d'), vd = document.getElementById('vid3d'), ft = document.getElementById('foot3d');
 if (SMALL) { [fw, al, pc, vd].forEach(c => c && (c.style.display = 'none')); }
-try { if (vd && !SMALL) videoStage(vd, document.getElementById('promo'), document.querySelector('.vid')); if (al && !SMALL) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc && !SMALL) pricing(pc); if (bc) bill(bc); if (fw && !SMALL) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+try { if (ft) footer(ft); if (vd && !SMALL) videoStage(vd, document.getElementById('promo'), document.querySelector('.vid')); if (al && !SMALL) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc && !SMALL) pricing(pc); if (bc) bill(bc); if (fw && !SMALL) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }
