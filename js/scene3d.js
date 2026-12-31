@@ -210,6 +210,7 @@ async function orbit(canvas) {
 
   loop(canvas, t => {
     fit(renderer, camera, canvas);
+    const oz = Math.max(12.5, 15.5 / camera.aspect); camera.position.set(0, oz * 0.096, oz); camera.lookAt(0, 0, 0);
     if (!rot.drag) { rot.vy *= 0.94; rot.y += rot.vy + 0.003; }
     rig.rotation.y = rot.y; rig.rotation.x = rot.x;
     coreG.rotation.y = -rig.rotation.y + Math.sin(t * 0.8) * 0.3; coreG.rotation.x = -rig.rotation.x; coreG.position.y = Math.sin(t * 1.2) * 0.12;
@@ -221,7 +222,7 @@ async function orbit(canvas) {
       tmp.set(Math.cos(a) * o.r, Math.sin(a) * o.r, 0).applyEuler(o.g.rotation);
       c.position.copy(tmp);
       u.hover += ((c === hit ? 1 : 0) - u.hover) * 0.15;
-      const s = 1 + u.hover * 0.25;
+      const s = (1 + u.hover * 0.25) * Math.pow(oz / 12.5, 0.6);
       c.scale.set(2.4 * s, 0.6 * s, 1);
     });
     canvas.style.cursor = rot.drag ? 'grabbing' : hit ? 'pointer' : 'grab';
@@ -645,10 +646,49 @@ function how(canvas) {
   });
 }
 
+/* ---------------- All features: 3D ticks rising behind the lists ---------------- */
+function allFeatures(canvas) {
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0, 18);
+  const neon = cssColor('var(--neon)'), dark = isDark();
+  lights(scene, neon);
+  const tickGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-0.6, 0.05, 0), new THREE.Vector3(-0.18, -0.38, 0), new THREE.Vector3(0.68, 0.55, 0)], false, 'catmullrom', 0.01), 40, 0.13, 14, false);
+  const bubGeo = bubbleGeometry(1.1, 0.8, 0.26, 0.2);
+  const cols = [0x25c76a, 0x5cf2a4, 0x62d6ff, 0xffcf5c, 0x9fe2bf];
+  let sd = 5; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const items = Array.from({ length: 34 }, (_, i) => {
+    const isBub = i % 4 === 0;
+    const m = new THREE.Mesh(isBub ? bubGeo : tickGeo, new THREE.MeshPhysicalMaterial({ color: cols[i % cols.length], roughness: 0.2, clearcoat: 1, transparent: true, opacity: dark ? 0.75 : 0.55, emissive: cols[i % cols.length], emissiveIntensity: dark ? 0.2 : 0.05 }));
+    m.userData = { nx: rnd() * 2 - 1, ph: rnd(), z: -7 - rnd() * 10, sp: 0.03 + rnd() * 0.04, s: 0.45 + rnd() * 0.55, rs: (rnd() - 0.5) * 1.6, px: 0, py: 0 };
+    m.scale.setScalar(m.userData.s); scene.add(m); return m;
+  });
+  const ptr = { x: 9, y: 9, on: false };
+  canvas.parentElement.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1; ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1; ptr.on = true; }, { passive: true });
+  canvas.parentElement.addEventListener('pointerleave', () => { ptr.on = false; });
+  const th = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  loop(canvas, t => {
+    fit(renderer, camera, canvas);
+    const T = th();
+    items.forEach(m => {
+      const u = m.userData, d = camera.position.z - u.z, hh = T * d, hw = hh * camera.aspect;
+      const k = (u.ph + t * u.sp) % 1;
+      let x = u.nx * hw * 0.95 + Math.sin(t * 0.6 + u.ph * 9) * 0.4, y = -hh * 1.1 + k * hh * 2.2;
+      if (ptr.on) { const dx = x / hw - ptr.x, dy = y / hh - ptr.y, dist = Math.hypot(dx * camera.aspect, dy); const push = Math.max(0, 0.35 - dist) * 6; u.px += (dx * push * hw * 0.3 - u.px) * 0.1; u.py += (dy * push * hh * 0.3 - u.py) * 0.1; } else { u.px *= 0.92; u.py *= 0.92; }
+      m.position.set(x + u.px, y + u.py, u.z);
+      m.rotation.set(Math.sin(t * 0.5 + u.ph * 7) * 0.5, t * u.rs, Math.sin(t * 0.4 + u.ph * 3) * 0.3);
+      const fade = Math.min(1, k * 6, (1 - k) * 6);
+      m.material.opacity = (dark ? 0.5 : 0.35) * fade;
+    });
+    renderer.render(scene, camera);
+  });
+}
+
 const h = document.getElementById('hero3d');
 const o = document.getElementById('orbit3d');
 const pc = document.getElementById('price3d'), bc = document.getElementById('bill3d');
 const fi = document.getElementById('feat3d'), fw = document.getElementById('wave3d'), fs = document.getElementById('features');
-const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d');
-try { if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
+const cc = document.getElementById('contact3d'), fq = document.getElementById('faq3d'), hw = document.getElementById('how3d'), al = document.getElementById('all3d');
+try { if (al) allFeatures(al); if (hw) how(hw); if (fq) faq(fq, document.getElementById('faqList')); if (cc) contact(cc, document.getElementById('cForm')); if (h) hero(h); if (o) orbit(o); if (pc) pricing(pc); if (bc) bill(bc); if (fw) featureWave(fw); if (fi && fs) featureIcons(fi, fs); window.__3d = true; }
 catch (e) { console.error('3D disabled:', e); document.documentElement.classList.add('no3d'); }

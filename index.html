@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, a 3D setup journey in How it works, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, a 3D setup journey in How it works, rising 3D ticks behind the full feature list, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -567,6 +567,27 @@ html.no3d .faq3d{display:none}html.no3d .faqwrap{grid-template-columns:minmax(0,
 .how3d{position:relative;height:clamp(260px,30vw,380px);margin-top:28px;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,color-mix(in srgb,var(--neon) 14%,transparent),transparent 70%),var(--glass);border:1px solid color-mix(in srgb,var(--neon) 28%,transparent);box-shadow:0 30px 80px -36px var(--glow)}
 #how3d{width:100%;height:100%;display:block;cursor:pointer}
 html.no3d .how3d{display:none}
+
+/* ================= all features 3D ================= */
+#all{position:relative;overflow:hidden}
+#all3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#all > .wrap{position:relative;z-index:1}
+.allf > div{position:relative;padding:22px 22px 8px;border-radius:22px;background:var(--glass);border:1px solid color-mix(in srgb,var(--neon) 22%,transparent);box-shadow:0 22px 50px -30px var(--glow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s ease-out,box-shadow .25s}
+.allf > div:hover{--ty:-5px;box-shadow:0 28px 60px -28px var(--glow)}
+html.fx .allf > div.rv.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .25s ease-out,box-shadow .25s}
+.allf h3{display:flex;align-items:center;gap:10px}
+.allf h3::before{content:"";width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--neon),var(--neon2));box-shadow:0 0 12px var(--glow);transform:rotate(45deg)}
+.allf ul:last-child{margin-bottom:12px}
+.allf li:last-child{border-bottom:0}
+.allf li::before{content:"";left:2px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:color-mix(in srgb,var(--neon) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%231f9d63' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+html.fx .allf > div.rv li{opacity:0;transform:perspective(600px) rotateX(-85deg);transform-origin:50% 0}
+html.fx .allf > div.rv.in li{opacity:1;transform:none;transition:opacity .5s ease calc(var(--d,0ms) + var(--i,0) * 70ms + 150ms),transform .7s cubic-bezier(.2,.9,.3,1.2) calc(var(--d,0ms) + var(--i,0) * 70ms + 150ms)}
+.allf li{transition:background .2s,padding .2s}
+.allf li:hover{background:color-mix(in srgb,var(--neon) 7%,transparent);padding-left:34px}
+@media(max-width:600px){.allf{gap:16px}.allf > div{padding:18px 16px 6px}}
+@media(prefers-reduced-motion:reduce){html.fx .allf > div.rv li{opacity:1;transform:none}}
+html.no3d #all3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -655,6 +676,7 @@ html.no3d .how3d{display:none}
 </section>
 
 <section class="band" id="all">
+ <canvas id="all3d" aria-hidden="true"></canvas>
  <div class="wrap">
   <h2>Everything included</h2>
   <p class="mute">Everything ChatNest does. The live demo on this page lets you try the inbox, notes and @mentions, pipeline, contacts, broadcasts and quick replies. Custom fields and branding come with the Custom plan.</p>
@@ -1351,8 +1373,11 @@ if(fine&&!calm){
     el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--rx',(-y*max).toFixed(2)+'deg');el.style.setProperty('--ry',(x*max).toFixed(2)+'deg')});
     el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')});
   });
-  tilt('.fc',9);tilt('.plan',6);
+  tilt('.fc',9);tilt('.plan',6);tilt('.allf > div',7);
 }
+
+/* --- list items fold in one after another --- */
+$$('.allf ul').forEach(ul=>[...ul.children].forEach((li,i)=>li.style.setProperty('--i',i)));
 
 /* --- scroll progress bar --- */
 const bar=document.createElement('div');bar.className='sprog';document.body.appendChild(bar);
