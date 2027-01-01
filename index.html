@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatNest WhatsApp CRM</title>
-<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, a 3D setup journey in How it works, rising 3D ticks behind the full feature list, a 3D play button and film strips around the promo video, a 3D ChatNest logo over a glowing horizon in the footer, a 3D navigation bar with rolling links and a live 3D logo, a 3D hero where clicks pop out new chat bubbles, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
+<meta name="claude:search" content="A website for a WhatsApp CRM product: a landing page with features, how it works and pricing, plus a one-minute promo video, a 7-day free trial link, a full feature list, plan comparison with monthly pricing, a bill estimator for extra users and Meta message charges, a privacy policy, a contact form for custom setups, and a working CRM demo. In the demo you reply to customer chats in a shared inbox, move leads across a sales pipeline, manage contacts with tags, send broadcasts and keep quick-reply templates. Real-time 3D floating chat bubbles, a 3D icon on every feature card over a glowing 3D wave, a 3D globe with a paper plane in the contact section, a 3D question mark that turns into a tick in the FAQ, a 3D setup journey in How it works, rising 3D ticks behind the full feature list, a 3D play button and film strips around the promo video, a 3D ChatNest logo over a glowing horizon in the footer, a 3D navigation bar with rolling links and a live 3D logo, a 3D hero where clicks pop out new chat bubbles, a 3D phone on a turntable playing the app step by step, spinning 3D rupee coins and a 3D stacked bill in the pricing section and a draggable 3D model of features orbiting the inbox. An interactive live inbox preview you can click and type into, animated step-by-step guide and sliders. Futuristic pastel green in light mode and deep space with neon mint in dark mode, with holographic glass cards, a glowing tech grid and aurora light, cursor-following glow and hover animations, like a SaaS marketing site and helpdesk dashboard.">
 <link rel="icon" href="logo-mark.svg">
 <link rel="canonical" href="https://chatnest.viyacraze.in/">
 <meta name="description" content="ChatNest is a WhatsApp CRM by VIYA IT Services: shared team inbox, private notes and @mentions, sales pipeline, contacts, broadcasts and quick replies, built on Meta's official WhatsApp Business Platform.">
@@ -657,6 +657,28 @@ html.fx .h3d .w,.h3d .w{animation:wordin .9s cubic-bezier(.2,.9,.3,1.15) backwar
 .herob .cta .pri,.herob .cta button,.herob .cta a{transition:transform .25s cubic-bezier(.2,.8,.2,1.4),box-shadow .25s}
 .herob .cta a:hover,.herob .cta button:hover{transform:perspective(500px) translateZ(16px) rotateX(10deg)}
 @media(prefers-reduced-motion:reduce){.h3d .w{animation:none}.mwrapo .stk > *{animation:none}}
+
+/* ================= ChatNest in motion (3D phone showcase) ================= */
+.showstage{position:relative;margin-top:28px;height:clamp(560px,58vw,740px);border-radius:32px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#1a2b30),transparent 65%),linear-gradient(180deg,light-dark(#eef4f1,#0f181c),light-dark(#d9e3de,#0a1114));
+ border:1px solid color-mix(in srgb,var(--neon) 28%,transparent);box-shadow:0 40px 90px -40px var(--glow)}
+#show3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#show3d:active{cursor:grabbing}
+.showcap{position:absolute;left:clamp(16px,3vw,36px);top:clamp(16px,3vw,32px);max-width:min(340px,44%);z-index:2;padding:16px 18px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent)}
+.showcap b{display:block;font-family:"Space Grotesk","Hanken Grotesk",sans-serif;font-size:clamp(18px,2vw,24px);line-height:1.15;color:var(--ink);margin-bottom:6px}
+.showcap span{font-size:15px;color:var(--mute)}
+.showcap.in{animation:capin .6s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes capin{from{opacity:0;transform:perspective(600px) rotateX(-30deg) translateY(12px)}to{opacity:1;transform:none}}
+.showbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:color-mix(in srgb,var(--neon) 15%,transparent);z-index:2}
+.showbar i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--neon),var(--neon2))}
+.showctl{position:absolute;left:0;right:0;bottom:18px;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px}
+.showchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent)}
+.showchips::-webkit-scrollbar{display:none}
+.showchips button{flex:none;min-height:38px;border-radius:99px;border:0;background:transparent;font-size:14px;padding:0 14px;color:var(--mute)}
+.showchips button.on{background:var(--neon);color:#06231a;font-weight:700;box-shadow:0 0 18px var(--glow)}
+.showprev,.shownext{flex:none;width:44px;height:44px;border-radius:50%;padding:0;font-size:24px;line-height:1;background:var(--glass);border:1px solid color-mix(in srgb,var(--neon) 30%,transparent);color:var(--ink)}
+@media(max-width:700px){.showstage{height:620px}.showcap{max-width:none;right:16px;padding:12px 14px}.showcap span{font-size:14px}.showprev,.shownext{display:none}.showctl{bottom:14px}}
+.showstage.no3dshow #show3d{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -697,6 +719,25 @@ html.fx .h3d .w,.h3d .w{animation:wordin .9s cubic-bezier(.2,.9,.3,1.15) backwar
     <div class="mcol" id="lvInfo"></div>
    </div>
   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="motion">
+ <div class="wrap">
+  <h2>ChatNest in motion</h2>
+  <p class="mute">Watch the app work on a real-looking phone. Drag the phone to turn it, or pick a step.</p>
+  <div class="showstage">
+   <canvas id="show3d" role="img" aria-label="3D phone on a turntable playing the ChatNest app: sign in, shared inbox, quick replies, private notes, pipeline, chatbot and reminders"></canvas>
+   <div class="showcap in"><b>Sign in with your business number</b><span>Connect your WhatsApp Business number through the official Cloud API.</span></div>
+   <div class="showbar"><i></i></div>
+   <div class="showctl">
+    <button type="button" class="showprev" aria-label="Previous step">‹</button>
+    <div class="showchips" role="tablist">
+     <button type="button" data-ch="0">Sign in</button><button type="button" data-ch="1">Inbox</button><button type="button" data-ch="2">Reply</button><button type="button" data-ch="3">Notes</button><button type="button" data-ch="4">Pipeline</button><button type="button" data-ch="5">Chatbot</button><button type="button" data-ch="6">Reminders</button>
+    </div>
+    <button type="button" class="shownext" aria-label="Next step">›</button>
+   </div>
   </div>
  </div>
 </section>
@@ -1494,5 +1535,6 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#cForm input,#cForm textarea,#cForm select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script type="module" src="js/scene3d.js"></script>
+<script type="module" src="js/showcase3d.js"></script>
 </body>
 </html>
