@@ -196,6 +196,19 @@ function start() {
   const arc = []; for (let i = 0; i <= 30; i++) { const a = THREE.MathUtils.lerp(Math.PI * 1.12, Math.PI * 1.88, i / 30); arc.push(new THREE.Vector3(Math.cos(a) * 0.95, 0.12 + Math.sin(a) * 0.75, 0.46)); }
   mascot.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc), 60, 0.11, 12, false), M(0x063b30)));
   mascot.scale.setScalar(0.46);
+  // speech bubble that pops up when you point at the character
+  const sayC = document.createElement('canvas'); sayC.width = 512; sayC.height = 200;
+  const sayT = new THREE.CanvasTexture(sayC); sayT.colorSpace = THREE.SRGBColorSpace;
+  const say = new THREE.Sprite(new THREE.SpriteMaterial({ map: sayT, transparent: true, depthTest: false, toneMapped: false }));
+  say.renderOrder = 10; say.scale.set(2.6, 1.02, 1); say.material.opacity = 0; scene.add(say);
+  const LINES = ['Hi! 👋', 'I keep your chats!', 'Tap a step below', 'Try the live demo', 'Hehe, that tickles!'];
+  let lineI = 0;
+  const drawSay = str => { const x = sayC.getContext('2d'); x.clearRect(0, 0, 512, 200); x.fillStyle = '#ffffff'; x.strokeStyle = '#25c76a'; x.lineWidth = 8;
+    x.beginPath(); const r = 60; x.moveTo(20 + r, 14); x.arcTo(492, 14, 492, 150, r); x.arcTo(492, 150, 20, 150, r); x.lineTo(150, 150); x.lineTo(110, 192); x.lineTo(116, 150); x.arcTo(20, 150, 20, 14, r); x.arcTo(20, 14, 492, 14, r); x.closePath(); x.fill(); x.stroke();
+    x.font = `800 56px ${FONT}`; x.fillStyle = '#122f23'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(str, 256, 84); sayT.needsUpdate = true; };
+  drawSay(LINES[0]);
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
+  let mHover = 0, mhv = 0, wasHover = false, hopT = 9, spinT = 9, sayT0 = -9, gaze = { x: 0, y: 0 };
 
   // camera and mascot choreography per chapter
   const SHOT = [
@@ -217,7 +230,13 @@ function start() {
   chips.forEach((c, k) => c.addEventListener('click', () => { auto = true; setChapter(k); }));
   stage.querySelector('.showprev')?.addEventListener('click', () => setChapter(chapter - 1));
   stage.querySelector('.shownext')?.addEventListener('click', () => setChapter(chapter + 1));
-  canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; canvas.setPointerCapture(e.pointerId); });
+  const hitMascot = () => { ray.setFromCamera(ndc, camera); return ray.intersectObject(mascot, true).length > 0; };
+  canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); mHover = hitMascot() ? 1 : 0; canvas.style.cursor = mHover ? 'pointer' : (dragging ? 'grabbing' : 'grab');
+    if (mHover && !wasHover) { hopT = 0; sayT0 = performance.now() / 1000; drawSay(LINES[lineI]); lineI = (lineI + 1) % LINES.length; }
+    wasHover = !!mHover; });
+  canvas.addEventListener('pointerleave', () => { ndc.set(9, 9); mHover = 0; wasHover = false; });
+  canvas.addEventListener('click', () => { if (!hitMascot() && !mHover) return; spinT = 0; hopT = 0; drawSay(LINES[lineI]); lineI = (lineI + 1) % LINES.length; sayT0 = performance.now() / 1000; });
+  canvas.addEventListener('pointerdown', e => { if (hitMascot() || mHover) return; dragging = true; px = e.clientX; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointerup', () => { dragging = false; });
   canvas.addEventListener('pointermove', e => { if (!dragging) return; dragV = (e.clientX - px) * 0.008; dragRy += dragV; px = e.clientX; });
   setChapter(0);
@@ -245,11 +264,24 @@ function start() {
     glare.material.uniforms.s.value = ((t * 0.18) % 1.6) - 0.3;
     // mascot flies to its spot for each chapter, bobs and peeks
     const mp = V(s.mas); if (narrow) mp.x *= 0.78;
-    mascot.scale.setScalar(narrow ? 0.36 : 0.46);
     masPos.lerp(mp, 0.045);
-    mascot.position.copy(masPos); mascot.position.y += Math.sin(t * 2.1) * 0.12;
-    mascot.rotation.y = s.mr + Math.sin(t * 1.3) * 0.25; mascot.rotation.z = Math.sin(t * 2.4) * 0.08;
-    eyes.forEach((e, k) => { const blink = Math.sin(t * 1.7 + k) > 0.985 ? 0.15 : 1; e.scale.y = 1.28 * blink; e.position.y = e.userData.y + Math.max(0, Math.sin(t * 3 - k * 0.6)) * 0.06; });
+    mhv += (mHover - mhv) * 0.15; hopT += dt; spinT += dt;
+    // look at the pointer while it is over the stage
+    const over = Math.abs(ndc.x) <= 1 && Math.abs(ndc.y) <= 1;
+    gaze.x += ((over ? ndc.x : 0) - gaze.x) * 0.08; gaze.y += ((over ? ndc.y : 0) - gaze.y) * 0.08;
+    const hop = hopT < 0.6 ? Math.sin((hopT / 0.6) * Math.PI) : 0;
+    const squash = hopT < 0.6 ? 1 + 0.18 * Math.sin((hopT / 0.6) * Math.PI * 2) : 1;
+    const spin = spinT < 0.8 ? ease(spinT / 0.8) * Math.PI * 2 : 0;
+    mascot.position.copy(masPos); mascot.position.y += Math.sin(t * 2.1) * 0.12 + hop * 0.9;
+    mascot.rotation.y = s.mr + Math.sin(t * 1.3) * 0.25 * (1 - mhv) + gaze.x * 0.9 + spin;
+    mascot.rotation.x = -gaze.y * 0.45;
+    mascot.rotation.z = Math.sin(t * (2.4 + mhv * 10)) * (0.08 + mhv * 0.12);
+    const base = narrow ? 0.36 : 0.46; mascot.scale.set(base * (1 + mhv * 0.15) / Math.sqrt(squash), base * (1 + mhv * 0.15) * squash, base * (1 + mhv * 0.15));
+    eyes.forEach((e, k) => { const blink = !mHover && Math.sin(t * 1.7 + k) > 0.985 ? 0.15 : 1; e.scale.set(1 + mhv * 0.25, 1.28 * blink * (1 + mhv * 0.3), 0.9); e.position.y = e.userData.y + Math.max(0, Math.sin(t * (3 + mhv * 6) - k * 0.6)) * (0.06 + mhv * 0.12); e.position.x = [-0.55, 0, 0.55][k] + gaze.x * 0.12; });
+    const sa = (performance.now() / 1000 - sayT0), vis = mHover || sa < 2.2 ? 1 : 0;
+    say.material.opacity += (vis - say.material.opacity) * 0.2;
+    say.position.set(mascot.position.x + 0.9, mascot.position.y + 1.35 + (1 - say.material.opacity) * -0.3, mascot.position.z + 0.3);
+    say.scale.set(2.6 * (0.7 + 0.3 * say.material.opacity), 1.02 * (0.7 + 0.3 * say.material.opacity), 1);
     renderer.render(scene, camera);
     if (on) raf = requestAnimationFrame(frame);
   };
